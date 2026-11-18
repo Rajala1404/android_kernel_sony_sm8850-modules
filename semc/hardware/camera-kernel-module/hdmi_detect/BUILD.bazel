@@ -1,0 +1,7 @@
+package(
+    default_visibility = [
+      "//visibility:public"],
+)
+
+load(":hdmi_detect.bzl", "define_hdmi_detect_module")
+define_hdmi_detect_module("canoe", "perf")

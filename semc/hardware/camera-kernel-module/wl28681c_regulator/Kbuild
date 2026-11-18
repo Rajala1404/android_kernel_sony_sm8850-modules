@@ -1,0 +1,1 @@
+obj-m += wl28681c-regulator.o

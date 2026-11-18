@@ -1,0 +1,19 @@
+name: "NXPNFC_I2CDriver"
+description: "NFC I2C Open Source driver"
+third_party {
+  url {
+    type: HOMEPAGE
+    value: "https://www.nxp.com"
+  }
+  url {
+    type: GIT
+    value: "https://github.com/NXPNFCProject/NXPNFC_I2CDriver.git"
+  }
+  version: "16.07.00"
+  license_type: RESTRICTED
+  last_upgrade_date {
+    year: 2025
+    month: 11
+    day: 10
+  }
+}

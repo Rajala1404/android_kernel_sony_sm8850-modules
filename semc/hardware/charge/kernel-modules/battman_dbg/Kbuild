@@ -1,0 +1,3 @@
+#Rules to build somc_battman_dbg driver
+
+obj-m := somc_battman_dbg.o

@@ -1,0 +1,7 @@
+package(
+    default_visibility = [
+      "//visibility:public"],
+)
+
+load(":camera_sync.bzl", "define_camera_sync_module")
+define_camera_sync_module("canoe", "perf")

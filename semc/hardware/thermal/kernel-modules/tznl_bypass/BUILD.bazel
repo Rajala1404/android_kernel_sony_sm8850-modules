@@ -1,0 +1,40 @@
+# Bazel file for battchg_ext
+
+package(
+    default_visibility = [
+        "//visibility:public",
+    ],
+)
+
+load(":define_modules.bzl", "define_modules")
+
+load("//build/kernel/kleaf:kernel.bzl",
+    "ddk_headers",
+ )
+
+# directories that are safe to use in DDK modules.
+ddk_headers(
+    name = "all_headers_allowlist_aarch64",
+    hdrs = [
+        "drivers/thermal/thermal_core.h",
+        "drivers/thermal/thermal_debugfs.h",
+        "drivers/thermal/thermal_netlink.h",
+        "drivers/thermal/thermal_thresholds.h",
+        ":all_headers_allowlist_aarch64_globs",
+        ":all_headers_allowlist_common_globs",
+        ":xhci_headers",
+    ],
+    # The list of include directories where source files can #include headers
+    # from. In other words, these are the `-I` option to the C compiler.
+    # These are prepended to LINUXINCLUDE.
+    linux_includes = [
+        "drivers/thermal",
+        "include",
+        "include/uapi",
+    ],
+    visibility = ["//visibility:private"],
+)
+
+define_modules("canoe", "perf")
+
+define_modules("canoe", "consolidate")

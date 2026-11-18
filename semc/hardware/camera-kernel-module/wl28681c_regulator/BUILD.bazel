@@ -1,0 +1,7 @@
+package(
+    default_visibility = [
+      "//visibility:public"],
+)
+
+load(":wl28681c_regulator.bzl", "define_wl28681c_regulator_module")
+define_wl28681c_regulator_module("canoe", "perf")

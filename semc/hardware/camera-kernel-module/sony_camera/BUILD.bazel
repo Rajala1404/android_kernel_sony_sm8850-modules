@@ -1,0 +1,17 @@
+load("//build/kernel/kleaf:kernel.bzl", "ddk_headers")
+
+package(
+    default_visibility = [
+      "//visibility:public"],
+)
+
+ddk_headers(
+    name = "sony_camera_headers",
+    hdrs = glob([
+      "include/*.h",
+    ]),
+    includes = ["include"]
+)
+
+load(":sony_camera.bzl", "define_sony_camera")
+define_sony_camera("canoe", "perf")
