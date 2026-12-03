@@ -1,5 +1,3 @@
-load("//build/bazel_common_rules/dist:dist.bzl", "copy_to_dist_dir")
-
 load(
     "//build/kernel/kleaf:kernel.bzl",
     "ddk_headers",
@@ -7,6 +5,8 @@ load(
     "kernel_module",
     "kernel_modules_install",
 )
+load("@rules_pkg//pkg:install.bzl", "pkg_install")
+load("@rules_pkg//pkg:mappings.bzl", "pkg_files", "strip_prefix")
 
 def define_modules(target, variant):
     kernel_build_variant = "{}_{}".format(target, variant)
@@ -29,14 +29,17 @@ def define_modules(target, variant):
         out = "somc_battman_dbg.ko",
     )
 
-    copy_to_dist_dir(
-        name = "{}_somc_battman_dbg_dist".format(kernel_build_variant),
-        data = [
+    pkg_files(
+        name = "{}_somc_battman_dbg_dist".format(kernel_build_variant) + "_files",
+        srcs = [
             ":{}_somc_battman_dbg".format(kernel_build_variant),
         ],
-        dist_dir = "out/target/product/{}/dlkm/lib/modules/".format(target),
-        flat = True,
-        wipe_dist_dir = False,
-        allow_duplicate_filenames = False,
-        mode_overrides = {"**/*": "644"},
+        strip_prefix = strip_prefix.files_only(),
+        visibility = ["//visibility:private"],
+    )
+
+    pkg_install(
+        name = "{}_somc_battman_dbg_dist".format(kernel_build_variant),
+        srcs = [":" + "{}_somc_battman_dbg_dist".format(kernel_build_variant) + "_files"],
+        destdir = "out/target/product/{}/dlkm/lib/modules/".format(target),
     )

@@ -1,5 +1,6 @@
 load("//build/kernel/kleaf:kernel.bzl", "ddk_module")
-load("//build/bazel_common_rules/dist:dist.bzl", "copy_to_dist_dir")
+load("@rules_pkg//pkg:install.bzl", "pkg_install")
+load("@rules_pkg//pkg:mappings.bzl", "pkg_files", "strip_prefix")
 
 def define_wl28681c_regulator_module(target, variant):
     tv = "{}_{}".format(target, variant)
@@ -17,12 +18,15 @@ def define_wl28681c_regulator_module(target, variant):
         deps = base_deps,
         kernel_build = kernel_build,
     )
-    copy_to_dist_dir(
+    pkg_files(
+        name = "{}_wl28681c-regulator_dist".format(tv) + "_files",
+        srcs = [":{}_wl28681c-regulator".format(tv)],
+        strip_prefix = strip_prefix.files_only(),
+        visibility = ["//visibility:private"],
+    )
+
+    pkg_install(
         name = "{}_wl28681c-regulator_dist".format(tv),
-        data = [":{}_wl28681c-regulator".format(tv)],
-        dist_dir = "out/target/product/{}/dlkm/lib/modules/".format(target),
-        flat = True,
-        wipe_dist_dir = False,
-        allow_duplicate_filenames = False,
-        mode_overrides = {"**/*": "644"},
+        srcs = [":" + "{}_wl28681c-regulator_dist".format(tv) + "_files"],
+        destdir = "out/target/product/{}/dlkm/lib/modules/".format(target),
     )

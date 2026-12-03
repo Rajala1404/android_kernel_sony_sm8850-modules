@@ -1,5 +1,6 @@
-load("//build/bazel_common_rules/dist:dist.bzl", "copy_to_dist_dir")
 load("//build/kernel/kleaf:kernel.bzl", "ddk_module")
+load("@rules_pkg//pkg:install.bzl", "pkg_install")
+load("@rules_pkg//pkg:mappings.bzl", "pkg_files", "strip_prefix")
 
 def define_mem(target, variant):
     kernel_build_variant = "{}_{}".format(target, variant)
@@ -26,14 +27,17 @@ def define_mem(target, variant):
         copts = ["-Wno-misleading-indentation"]
     )
 
-    copy_to_dist_dir(
-        name = "{}_datarmnet-ext_dist".format(kernel_build_variant),
-        data = [
+    pkg_files(
+        name = "{}_datarmnet-ext_dist".format(kernel_build_variant) + "_files",
+        srcs = [
             ":{}_rmnet_mem".format(kernel_build_variant),
         ],
-        dist_dir = "out/target/product/{}/dlkm/lib/modules/".format(target),
-        flat = True,
-        wipe_dist_dir = False,
-        allow_duplicate_filenames = False,
-        mode_overrides = {"**/*": "644"},
+        strip_prefix = strip_prefix.files_only(),
+        visibility = ["//visibility:private"],
+    )
+
+    pkg_install(
+        name = "{}_datarmnet-ext_dist".format(kernel_build_variant),
+        srcs = [":" + "{}_datarmnet-ext_dist".format(kernel_build_variant) + "_files"],
+        destdir = "out/target/product/{}/dlkm/lib/modules/".format(target),
     )

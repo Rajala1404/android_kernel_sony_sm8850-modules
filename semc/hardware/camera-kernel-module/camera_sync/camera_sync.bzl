@@ -1,5 +1,6 @@
 load("//build/kernel/kleaf:kernel.bzl", "ddk_module")
-load("//build/bazel_common_rules/dist:dist.bzl", "copy_to_dist_dir")
+load("@rules_pkg//pkg:install.bzl", "pkg_install")
+load("@rules_pkg//pkg:mappings.bzl", "pkg_files", "strip_prefix")
 
 def define_camera_sync_module(target, variant):
     tv = "{}_{}".format(target, variant)
@@ -18,12 +19,15 @@ def define_camera_sync_module(target, variant):
         deps = base_deps,
         kernel_build = kernel_build,
     )
-    copy_to_dist_dir(
+    pkg_files(
+        name = "{}_camera_sync_dist".format(tv) + "_files",
+        srcs = [":{}_camera_sync".format(tv)],
+        strip_prefix = strip_prefix.files_only(),
+        visibility = ["//visibility:private"],
+    )
+
+    pkg_install(
         name = "{}_camera_sync_dist".format(tv),
-        data = [":{}_camera_sync".format(tv)],
-        dist_dir = "out/target/product/{}/dlkm/lib/modules/".format(target),
-        flat = True,
-        wipe_dist_dir = False,
-        allow_duplicate_filenames = False,
-        mode_overrides = {"**/*": "644"},
+        srcs = [":" + "{}_camera_sync_dist".format(tv) + "_files"],
+        destdir = "out/target/product/{}/dlkm/lib/modules/".format(target),
     )

@@ -1,6 +1,5 @@
 # TODO
 # Add ddk module definition for frpc-trusted driver
-load("//build/bazel_common_rules/dist:dist.bzl", "copy_to_dist_dir")
 
 load(
     "//build/kernel/kleaf:kernel.bzl",
@@ -9,6 +8,8 @@ load(
     "kernel_module",
     "kernel_modules_install",
 )
+load("@rules_pkg//pkg:install.bzl", "pkg_install")
+load("@rules_pkg//pkg:mappings.bzl", "pkg_files", "strip_prefix")
 
 def define_modules(target, variant):
     kernel_build_variant = "{}_{}".format(target, variant)
@@ -48,16 +49,19 @@ def define_modules(target, variant):
         ],
     )
 
-    copy_to_dist_dir(
-        name = "{}_dsp-kernel_dist".format(kernel_build_variant),
-        data = [
+    pkg_files(
+        name = "{}_dsp-kernel_dist".format(kernel_build_variant) + "_files",
+        srcs = [
             ":{}_frpc-adsprpc".format(kernel_build_variant),
         ],
-        dist_dir = "out/target/product/{}/dlkm/lib/modules/".format(target),
-        flat = True,
-        wipe_dist_dir = False,
-        allow_duplicate_filenames = False,
-        mode_overrides = {"**/*": "644"},
+        strip_prefix = strip_prefix.files_only(),
+        visibility = ["//visibility:private"],
+    )
+
+    pkg_install(
+        name = "{}_dsp-kernel_dist".format(kernel_build_variant),
+        srcs = [":" + "{}_dsp-kernel_dist".format(kernel_build_variant) + "_files"],
+        destdir = "out/target/product/{}/dlkm/lib/modules/".format(target),
     )
 
 def define_vm_modules(target, variant):
@@ -101,16 +105,19 @@ def define_vm_modules(target, variant):
         ],
     )
 
-    copy_to_dist_dir(
-        name = "{}_dsp-kernel_dist".format(kernel_build_variant),
-        data = [
+    pkg_files(
+        name = "{}_dsp-kernel_dist".format(kernel_build_variant) + "_files",
+        srcs = [
             ":{}_frpc-trusted-adsprpc".format(kernel_build_variant),
         ],
-        dist_dir = "out/target/product/{}/dlkm/lib/modules/".format(target),
-        flat = True,
-        wipe_dist_dir = False,
-        allow_duplicate_filenames = False,
-        mode_overrides = {"**/*": "644"},
+        strip_prefix = strip_prefix.files_only(),
+        visibility = ["//visibility:private"],
+    )
+
+    pkg_install(
+        name = "{}_dsp-kernel_dist".format(kernel_build_variant),
+        srcs = [":" + "{}_dsp-kernel_dist".format(kernel_build_variant) + "_files"],
+        destdir = "out/target/product/{}/dlkm/lib/modules/".format(target),
     )
 
 def define_target_modules():
