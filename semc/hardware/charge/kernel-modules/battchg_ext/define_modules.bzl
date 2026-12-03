@@ -16,6 +16,9 @@ def define_modules(target, variant):
     ddk_deps = [
             "//vendor/sony/sm8850:all_headers",
             "//vendor/sony/sm8850:{}/drivers/soc/qcom/qti_pmic_glink".format(kernel_build_variant),
+            "//vendor/sony/sm8850:{}/kernel/fels/fels".format(kernel_build_variant),
+            "//vendor/sony/sm8850:fels_headers",
+            "//vendor/sony/sm8850:fels_uapi_headers",
         ]
 
     ddk_module(
@@ -29,6 +32,7 @@ def define_modules(target, variant):
              "somc_battchg_ext.h",
         ],
         out = "somc_battchg_ext.ko",
+        copts = ["-DFELS_IF_SUPPORTED"],
     )
 
     pkg_files(
