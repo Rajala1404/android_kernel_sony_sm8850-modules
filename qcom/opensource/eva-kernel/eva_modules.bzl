@@ -40,18 +40,18 @@ register_eva_module(
     ],
     config_deps = {
        "TARGET_SYNX_ENABLE": [
-          "//vendor/sony/pdx267-modules/qcom/opensource/synx-kernel:synx_headers",
-           "//vendor/sony/pdx267-modules/qcom/opensource/synx-kernel:%b_modules"
+          "//vendor/sony/sm8850-modules/qcom/opensource/synx-kernel:synx_headers",
+           "//vendor/sony/sm8850-modules/qcom/opensource/synx-kernel:%b_modules"
         ],
 	"TARGET_PRESIL_ENABLE": [
-            "//vendor/sony/pdx267-modules/qcom/opensource/camera-kernel:camera_src_headers",
-	    "//vendor/sony/pdx267-modules/qcom/opensource/camera-kernel:%b_camera",
+            "//vendor/sony/sm8850-modules/qcom/opensource/camera-kernel:camera_src_headers",
+	    "//vendor/sony/sm8850-modules/qcom/opensource/camera-kernel:%b_camera",
 	],
         "TARGET_DSP_ENABLE": [
-             "//vendor/sony/pdx267-modules/qcom/opensource/dsp-kernel:%b_frpc-adsprpc"
+             "//vendor/sony/sm8850-modules/qcom/opensource/dsp-kernel:%b_frpc-adsprpc"
         ],
 	"TARGET_MMRM_ENABLE": [
-             "//vendor/sony/pdx267-modules/qcom/opensource/mmrm-driver:%b_mmrm_driver"
+             "//vendor/sony/sm8850-modules/qcom/opensource/mmrm-driver:%b_mmrm_driver"
 	],
     },
 )

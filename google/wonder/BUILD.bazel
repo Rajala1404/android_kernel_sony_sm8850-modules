@@ -52,9 +52,9 @@ ddk_module(
     ],
     deps = [
         ":wonder_headers",
-        '//vendor/sony/pdx267:canoe_perf/net/mac80211/mac80211',
-        '//vendor/sony/pdx267:canoe_perf/net/wireless/cfg80211',
-        "//vendor/sony/pdx267:all_headers",
+        '//vendor/sony/sm8850:canoe_perf/net/mac80211/mac80211',
+        '//vendor/sony/sm8850:canoe_perf/net/wireless/cfg80211',
+        "//vendor/sony/sm8850:all_headers",
     ],
 )
 

@@ -338,8 +338,8 @@ audio_modules.register(
     path = ASOC_CODECS_PATH,
     config_option = "CONFIG_SND_SOC_MSM_HDMI_CODEC_RX",
     srcs = ["msm_hdmi_codec_rx.c"],
-    deps = ["//vendor/sony/pdx267-modules/qcom/opensource/mm-drivers/msm_ext_display:%b_msm_ext_display",
-            "//vendor/sony/pdx267-modules/qcom/opensource/mm-drivers/msm_ext_display:msm_ext_display_headers",
+    deps = ["//vendor/sony/sm8850-modules/qcom/opensource/mm-drivers/msm_ext_display:%b_msm_ext_display",
+            "//vendor/sony/sm8850-modules/qcom/opensource/mm-drivers/msm_ext_display:msm_ext_display_headers",
 	   ],
 )
 audio_modules.register(

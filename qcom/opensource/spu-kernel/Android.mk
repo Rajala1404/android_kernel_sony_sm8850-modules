@@ -5,7 +5,7 @@ ifeq ($(call is-board-platform-in-list,sun canoe),true)
 # This makefile is only for DLKM
 ifneq ($(findstring vendor,$(LOCAL_PATH)),)
 	LOCAL_PATH := $(call my-dir)
-	SPU_BLD_DIR := $(TOP)/vendor/sony/pdx267-modules/qcom/opensource/spu-kernel
+	SPU_BLD_DIR := $(TOP)/vendor/sony/sm8850-modules/qcom/opensource/spu-kernel
 	LOCAL_MODULE_DDK_BUILD := true
 	LOCAL_MODULE_KO_DIRS := drivers/spcom.ko drivers/spss_utils.ko
 	DLKM_DIR := $(TOP)/device/qcom/common/dlkm

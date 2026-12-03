@@ -500,7 +500,7 @@ TRACE_EVENT(smcinvoke_release,
  */
 #ifndef SMCINVOKE_TRACE_INCLUDE_PATH
 #define SMCINVOKE_TRACE_INCLUDE_PATH \
-	../../../../vendor/sony/pdx267-modules/qcom/opensource/securemsm-kernel/smcinvoke/compat
+	../../../../vendor/sony/sm8850-modules/qcom/opensource/securemsm-kernel/smcinvoke/compat
 #endif
 
 #undef TRACE_INCLUDE_PATH

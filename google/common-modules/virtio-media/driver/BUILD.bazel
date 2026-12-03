@@ -32,34 +32,34 @@ ddk_module(
     name = "aarch64/virtio-media",
     srcs = [":virtio_media_sources"],
     out = "virtio-media.ko",
-    kernel_build = "//vendor/sony/pdx267-modules/google/common-modules/virtual-device:virtual_device_aarch64",
+    kernel_build = "//vendor/sony/sm8850-modules/google/common-modules/virtual-device:virtual_device_aarch64",
     deps = ["//common:all_headers_aarch64"],
-    visibility = ["//vendor/sony/pdx267-modules/google/common-modules/virtual-device:__pkg__"],
+    visibility = ["//vendor/sony/sm8850-modules/google/common-modules/virtual-device:__pkg__"],
 )
 
 ddk_module(
     name = "aarch64_tv/virtio-media",
     srcs = [":virtio_media_sources"],
     out = "virtio-media.ko",
-    kernel_build = "//vendor/sony/pdx267-modules/google/common-modules/virtual-device:virtual_device_aarch64_tv",
+    kernel_build = "//vendor/sony/sm8850-modules/google/common-modules/virtual-device:virtual_device_aarch64_tv",
     deps = ["//common:all_headers_aarch64"],
-    visibility = ["//vendor/sony/pdx267-modules/google/common-modules/virtual-device:__pkg__"],
+    visibility = ["//vendor/sony/sm8850-modules/google/common-modules/virtual-device:__pkg__"],
 )
 
 ddk_module(
     name = "aarch64_16k/virtio-media",
     srcs = [":virtio_media_sources"],
     out = "virtio-media.ko",
-    kernel_build = "//vendor/sony/pdx267-modules/google/common-modules/virtual-device:virtual_device_aarch64_16k",
+    kernel_build = "//vendor/sony/sm8850-modules/google/common-modules/virtual-device:virtual_device_aarch64_16k",
     deps = ["//common:all_headers_aarch64"],
-    visibility = ["//vendor/sony/pdx267-modules/google/common-modules/virtual-device:__pkg__"],
+    visibility = ["//vendor/sony/sm8850-modules/google/common-modules/virtual-device:__pkg__"],
 )
 
 ddk_module(
     name = "x86_64/virtio-media",
     srcs = [":virtio_media_sources"],
     out = "virtio-media.ko",
-    kernel_build = "//vendor/sony/pdx267-modules/google/common-modules/virtual-device:virtual_device_x86_64",
+    kernel_build = "//vendor/sony/sm8850-modules/google/common-modules/virtual-device:virtual_device_x86_64",
     deps = ["//common:all_headers_x86_64"],
-    visibility = ["//vendor/sony/pdx267-modules/google/common-modules/virtual-device:__pkg__"],
+    visibility = ["//vendor/sony/sm8850-modules/google/common-modules/virtual-device:__pkg__"],
 )

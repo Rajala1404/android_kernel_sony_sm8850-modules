@@ -47,7 +47,7 @@ ddk_module(
     kconfig = "Kconfig",
     kernel_build = ":trusty_aarch64",
     deps = [
-        "//vendor/sony/pdx267-modules/google/common-modules/trusty:headers",
+        "//vendor/sony/sm8850-modules/google/common-modules/trusty:headers",
     ],
 )
 
@@ -63,7 +63,7 @@ ddk_module(
     deps = [
         ":trusty-core",
         "//common:all_headers_aarch64",
-        "//vendor/sony/pdx267-modules/google/common-modules/trusty:headers",
+        "//vendor/sony/sm8850-modules/google/common-modules/trusty:headers",
     ],
 )
 
@@ -81,7 +81,7 @@ ddk_module(
         ":trusty-core",
         ":trusty-ffa",
         "//common:all_headers_aarch64",
-        "//vendor/sony/pdx267-modules/google/common-modules/trusty:headers",
+        "//vendor/sony/sm8850-modules/google/common-modules/trusty:headers",
     ],
 )
 
@@ -96,7 +96,7 @@ ddk_module(
     kernel_build = ":trusty_aarch64",
     deps = [
         ":trusty-core",
-        "//vendor/sony/pdx267-modules/google/common-modules/trusty:headers",
+        "//vendor/sony/sm8850-modules/google/common-modules/trusty:headers",
     ],
 )
 
@@ -111,7 +111,7 @@ ddk_module(
     kernel_build = ":trusty_aarch64",
     deps = [
         ":trusty-core",
-        "//vendor/sony/pdx267-modules/google/common-modules/trusty:headers",
+        "//vendor/sony/sm8850-modules/google/common-modules/trusty:headers",
     ],
 )
 
@@ -127,7 +127,7 @@ ddk_module(
     kernel_build = ":trusty_aarch64",
     deps = [
         ":trusty-core",
-        "//vendor/sony/pdx267-modules/google/common-modules/trusty:headers",
+        "//vendor/sony/sm8850-modules/google/common-modules/trusty:headers",
     ],
 )
 
@@ -142,7 +142,7 @@ ddk_module(
     kernel_build = ":trusty_aarch64",
     deps = [
         ":trusty-core",
-        "//vendor/sony/pdx267-modules/google/common-modules/trusty:headers",
+        "//vendor/sony/sm8850-modules/google/common-modules/trusty:headers",
     ],
 )
 
@@ -157,7 +157,7 @@ ddk_module(
     kernel_build = ":trusty_aarch64",
     deps = [
         ":trusty-core",
-        "//vendor/sony/pdx267-modules/google/common-modules/trusty:headers",
+        "//vendor/sony/sm8850-modules/google/common-modules/trusty:headers",
     ],
 )
 

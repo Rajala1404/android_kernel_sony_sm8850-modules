@@ -79,48 +79,48 @@ def define_target_variant_modules(target, variant, registry, modules, config_opt
     kernel_build_tv = "{}_{}".format(target, variant)
     deps = select({
             "//build/kernel/kleaf:socrepo_true": [
-            "//vendor/sony/pdx267:all_headers",
-            "//vendor/sony/pdx267:{}/drivers/firmware/qcom/qcom-scm".format(kernel_build_tv),
-            "//vendor/sony/pdx267:{}/drivers/pinctrl/qcom/pinctrl-msm".format(kernel_build_tv),
-            "//vendor/sony/pdx267:{}/drivers/clk/qcom/clk-qcom".format(kernel_build_tv),
-            "//vendor/sony/pdx267:{}/drivers/iommu/qcom_iommu_util".format(kernel_build_tv),
-            "//vendor/sony/pdx267:{}/drivers/virt/gunyah/gh_irq_lend".format(kernel_build_tv),
-            "//vendor/sony/pdx267:{}/drivers/virt/gunyah/gh_rm_drv".format(kernel_build_tv),
-            "//vendor/sony/pdx267:{}/drivers/virt/gunyah/gh_mem_notifier".format(kernel_build_tv),
-            "//vendor/sony/pdx267:{}/drivers/virt/gunyah/gh_msgq".format(kernel_build_tv),
-            "//vendor/sony/pdx267:{}/drivers/spmi/spmi-pmic-arb".format(kernel_build_tv),
-            "//vendor/sony/pdx267:{}/drivers/soc/qcom/mem_buf/mem_buf_dev".format(kernel_build_tv),
-            "//vendor/sony/pdx267:{}/drivers/iommu/msm_dma_iommu_mapping".format(kernel_build_tv),
-            "//vendor/sony/pdx267:{}/drivers/soc/qcom/socinfo".format(kernel_build_tv),
-            "//vendor/sony/pdx267:{}/drivers/soc/qcom/panel_event_notifier".format(kernel_build_tv),
+            "//vendor/sony/sm8850:all_headers",
+            "//vendor/sony/sm8850:{}/drivers/firmware/qcom/qcom-scm".format(kernel_build_tv),
+            "//vendor/sony/sm8850:{}/drivers/pinctrl/qcom/pinctrl-msm".format(kernel_build_tv),
+            "//vendor/sony/sm8850:{}/drivers/clk/qcom/clk-qcom".format(kernel_build_tv),
+            "//vendor/sony/sm8850:{}/drivers/iommu/qcom_iommu_util".format(kernel_build_tv),
+            "//vendor/sony/sm8850:{}/drivers/virt/gunyah/gh_irq_lend".format(kernel_build_tv),
+            "//vendor/sony/sm8850:{}/drivers/virt/gunyah/gh_rm_drv".format(kernel_build_tv),
+            "//vendor/sony/sm8850:{}/drivers/virt/gunyah/gh_mem_notifier".format(kernel_build_tv),
+            "//vendor/sony/sm8850:{}/drivers/virt/gunyah/gh_msgq".format(kernel_build_tv),
+            "//vendor/sony/sm8850:{}/drivers/spmi/spmi-pmic-arb".format(kernel_build_tv),
+            "//vendor/sony/sm8850:{}/drivers/soc/qcom/mem_buf/mem_buf_dev".format(kernel_build_tv),
+            "//vendor/sony/sm8850:{}/drivers/iommu/msm_dma_iommu_mapping".format(kernel_build_tv),
+            "//vendor/sony/sm8850:{}/drivers/soc/qcom/socinfo".format(kernel_build_tv),
+            "//vendor/sony/sm8850:{}/drivers/soc/qcom/panel_event_notifier".format(kernel_build_tv),
         ],
         "//build/kernel/kleaf:socrepo_false": ["//msm-kernel:all_headers"],
         })
 
     if not vm_target:
         deps += select({
-           "//build/kernel/kleaf:socrepo_true": ["//vendor/sony/pdx267:{}/drivers/soc/qcom/qcom_va_minidump".format(kernel_build_tv)],
+           "//build/kernel/kleaf:socrepo_true": ["//vendor/sony/sm8850:{}/drivers/soc/qcom/qcom_va_minidump".format(kernel_build_tv)],
            "//build/kernel/kleaf:socrepo_false": [],
         })
 
         deps += [
-            "//vendor/sony/pdx267-modules/qcom/opensource/mm-drivers:mm_drivers_headers",
+            "//vendor/sony/sm8850-modules/qcom/opensource/mm-drivers:mm_drivers_headers",
         ]
         deps += select({
             "//build/kernel/kleaf:socrepo_true": [
-                "//vendor/sony/pdx267:{}/drivers/gpu/drm/display/drm_display_helper".format(kernel_build_tv),
-                "//vendor/sony/pdx267:{}/drivers/soc/qcom/crm-v2".format(kernel_build_tv),
-                "//vendor/sony/pdx267:{}/drivers/soc/qcom/llcc-qcom".format(kernel_build_tv),
-                "//vendor/sony/pdx267:{}/drivers/soc/qcom/altmode-glink".format(kernel_build_tv),
-                "//vendor/sony/pdx267:{}/kernel/trace/qcom_ipc_logging".format(kernel_build_tv),
-                "//vendor/sony/pdx267:{}/drivers/usb/dwc3/dwc3-msm".format(kernel_build_tv),
-                "//vendor/sony/pdx267:{}/drivers/soc/qcom/wcd_usbss_i2c".format(kernel_build_tv),
+                "//vendor/sony/sm8850:{}/drivers/gpu/drm/display/drm_display_helper".format(kernel_build_tv),
+                "//vendor/sony/sm8850:{}/drivers/soc/qcom/crm-v2".format(kernel_build_tv),
+                "//vendor/sony/sm8850:{}/drivers/soc/qcom/llcc-qcom".format(kernel_build_tv),
+                "//vendor/sony/sm8850:{}/drivers/soc/qcom/altmode-glink".format(kernel_build_tv),
+                "//vendor/sony/sm8850:{}/kernel/trace/qcom_ipc_logging".format(kernel_build_tv),
+                "//vendor/sony/sm8850:{}/drivers/usb/dwc3/dwc3-msm".format(kernel_build_tv),
+                "//vendor/sony/sm8850:{}/drivers/soc/qcom/wcd_usbss_i2c".format(kernel_build_tv),
             ],
             "//build/kernel/kleaf:socrepo_false": [],
         })
 
     kernel_build = select({
-        "//build/kernel/kleaf:socrepo_true": "//vendor/sony/pdx267:{}_base_kernel".format(kernel_build_tv),
+        "//build/kernel/kleaf:socrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(kernel_build_tv),
         "//build/kernel/kleaf:socrepo_false": "//msm-kernel:{}".format(kernel_build_tv),
     })
     modules = [registry.get(module_name) for module_name in modules]

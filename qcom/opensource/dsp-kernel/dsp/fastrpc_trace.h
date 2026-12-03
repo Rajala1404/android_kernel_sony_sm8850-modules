@@ -14,7 +14,7 @@
  * Define path if not defined in bazel file
  */
 #ifndef DSP_TRACE_INCLUDE_PATH
-#define DSP_TRACE_INCLUDE_PATH ../../../../vendor/sony/pdx267-modules/qcom/opensource/dsp-kernel/dsp
+#define DSP_TRACE_INCLUDE_PATH ../../../../vendor/sony/sm8850-modules/qcom/opensource/dsp-kernel/dsp
 #endif
 
 #undef TRACE_INCLUDE_PATH

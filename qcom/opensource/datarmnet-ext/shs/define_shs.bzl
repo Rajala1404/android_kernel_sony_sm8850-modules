@@ -7,14 +7,14 @@ def define_shs(target, variant):
 
     deps_shs = select({
 	"//build/qcom_build_extensions:qtisocrepo_true": [
-		"//vendor/sony/pdx267:all_headers",
-		"//vendor/sony/pdx267:{}/kernel/sched/walt/sched-walt".format(kernel_build_variant),
+		"//vendor/sony/sm8850:all_headers",
+		"//vendor/sony/sm8850:{}/kernel/sched/walt/sched-walt".format(kernel_build_variant),
 	],
 	"//build/qcom_build_extensions:qtisocrepo_false": ["//msm-kernel:all_headers"],
     })
 
     kernel_build = select({
-	"//build/qcom_build_extensions:qtisocrepo_true": "//vendor/sony/pdx267:{}_base_kernel".format(kernel_build_variant),
+	"//build/qcom_build_extensions:qtisocrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(kernel_build_variant),
 	"//build/qcom_build_extensions:qtisocrepo_false": "//msm-kernel:{}".format(kernel_build_variant),
     })
 
@@ -45,8 +45,8 @@ def define_shs(target, variant):
 	kernel_build = kernel_build,
 	deps = deps_shs + [
 		":include_headers",
-		"//vendor/sony/pdx267-modules/qcom/opensource/datarmnet:{}_rmnet_core".format(kernel_build_variant),
-		"//vendor/sony/pdx267-modules/qcom/opensource/datarmnet:rmnet_core_headers",
+		"//vendor/sony/sm8850-modules/qcom/opensource/datarmnet:{}_rmnet_core".format(kernel_build_variant),
+		"//vendor/sony/sm8850-modules/qcom/opensource/datarmnet:rmnet_core_headers",
         ],
         copts = ["-Wno-misleading-indentation"],
     )

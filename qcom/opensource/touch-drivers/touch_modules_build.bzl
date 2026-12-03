@@ -44,7 +44,7 @@ def touch_module_entry(hdrs = []):
 def define_target_variant_modules(target, variant, registry, modules, config_options = [], vm_target = False):
     kernel_build = "{}_{}".format(target, variant)
     kernel_build_label = select({
-        "//build/kernel/kleaf:socrepo_true": "//vendor/sony/pdx267:{}_base_kernel".format(kernel_build),
+        "//build/kernel/kleaf:socrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(kernel_build),
         "//build/kernel/kleaf:socrepo_false": "//msm-kernel:{}".format(kernel_build),
     })
     modules = [registry.get(module_name) for module_name in modules]
@@ -53,12 +53,12 @@ def define_target_variant_modules(target, variant, registry, modules, config_opt
     formatter = lambda s: s.replace("%b", kernel_build).replace("%t", target)
     deps = select({
         "//build/kernel/kleaf:socrepo_true": [
-            "//vendor/sony/pdx267:all_headers",
-            "//vendor/sony/pdx267:{}/drivers/pinctrl/qcom/pinctrl-msm".format(kernel_build),
-            "//vendor/sony/pdx267:{}/drivers/virt/gunyah/gh_mem_notifier".format(kernel_build),
-            "//vendor/sony/pdx267:{}/drivers/virt/gunyah/gh_irq_lend".format(kernel_build),
-            "//vendor/sony/pdx267:{}/drivers/virt/gunyah/gh_rm_drv".format(kernel_build),
-            "//vendor/sony/pdx267:{}/drivers/soc/qcom/panel_event_notifier".format(kernel_build),
+            "//vendor/sony/sm8850:all_headers",
+            "//vendor/sony/sm8850:{}/drivers/pinctrl/qcom/pinctrl-msm".format(kernel_build),
+            "//vendor/sony/sm8850:{}/drivers/virt/gunyah/gh_mem_notifier".format(kernel_build),
+            "//vendor/sony/sm8850:{}/drivers/virt/gunyah/gh_irq_lend".format(kernel_build),
+            "//vendor/sony/sm8850:{}/drivers/virt/gunyah/gh_rm_drv".format(kernel_build),
+            "//vendor/sony/sm8850:{}/drivers/soc/qcom/panel_event_notifier".format(kernel_build),
         ],
         "//build/kernel/kleaf:socrepo_false": ["//msm-kernel:all_headers"],
     })

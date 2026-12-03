@@ -12,12 +12,12 @@ def define_modules(target, variant):
     kernel_build_variant = "{}_{}".format(target, variant)
 
     deps = select({
-        "//build/kernel/kleaf:socrepo_true": ["//vendor/sony/pdx267:all_headers"],
+        "//build/kernel/kleaf:socrepo_true": ["//vendor/sony/sm8850:all_headers"],
         "//build/kernel/kleaf:socrepo_false": ["//msm-kernel:all_headers"],
     })
 
     kernel_build = select({
-        "//build/kernel/kleaf:socrepo_true": "//vendor/sony/pdx267:{}_base_kernel".format(kernel_build_variant),
+        "//build/kernel/kleaf:socrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(kernel_build_variant),
         "//build/kernel/kleaf:socrepo_false": "//msm-kernel:{}".format(kernel_build_variant),
     })
 
@@ -26,7 +26,7 @@ def define_modules(target, variant):
         kernel_build = kernel_build,
         kconfig = "Kconfig",
         deps = deps + [
-            "//vendor/sony/pdx267-modules/qcom/opensource/securemsm-kernel:last_logs_headers",
+            "//vendor/sony/sm8850-modules/qcom/opensource/securemsm-kernel:last_logs_headers",
 	],
         srcs = ["last_logs.c"],
         out = "last_logs.ko",

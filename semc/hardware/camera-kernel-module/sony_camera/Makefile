@@ -2,7 +2,7 @@
 
 KBUILD_OPTIONS += SONY_CAMERA_ROOT=$(shell pwd)
 KBUILD_OPTIONS += KERNEL_ROOT=$(ROOT_DIR)/$(KERNEL_DIR)
-KBUILD_OPTIONS += CAMERA_KERNEL_ROOT=$(ROOT_DIR)/../vendor/sony/pdx267-modules/qcom/opensource/camera-kernel
+KBUILD_OPTIONS += CAMERA_KERNEL_ROOT=$(ROOT_DIR)/../vendor/sony/sm8850-modules/qcom/opensource/camera-kernel
 KBUILD_OPTIONS += MODNAME=sony_camera
 
 all: modules

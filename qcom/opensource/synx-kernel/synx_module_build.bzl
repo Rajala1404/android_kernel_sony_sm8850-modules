@@ -81,15 +81,15 @@ def define_target_variant_modules(target, variant, registry, modules, config_opt
     kernel_build = "{}_{}".format(target, variant)
     headers = select({
         "//build/kernel/kleaf:socrepo_true": [
-            "//vendor/sony/pdx267:all_headers",
-            "//vendor/sony/pdx267:{}/drivers/remoteproc/rproc_qcom_common".format(kernel_build),
+            "//vendor/sony/sm8850:all_headers",
+            "//vendor/sony/sm8850:{}/drivers/remoteproc/rproc_qcom_common".format(kernel_build),
         ],
         "//build/kernel/kleaf:socrepo_false": [
             "//msm-kernel:all_headers",
         ],
     })
     kernel_build_label = select({
-        "//build/kernel/kleaf:socrepo_true": "//vendor/sony/pdx267:{}_base_kernel".format(kernel_build),
+        "//build/kernel/kleaf:socrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(kernel_build),
         "//build/kernel/kleaf:socrepo_false": "//msm-kernel:{}".format(kernel_build),
     })
 

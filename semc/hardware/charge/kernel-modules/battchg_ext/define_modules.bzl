@@ -12,14 +12,14 @@ def define_modules(target, variant):
     kernel_build_variant = "{}_{}".format(target, variant)
 
     kernel_build = select({
-        "//build/kernel/kleaf:socrepo_true": "//vendor/sony/pdx267:{}_base_kernel".format(kernel_build_variant),
+        "//build/kernel/kleaf:socrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(kernel_build_variant),
         "//build/kernel/kleaf:socrepo_false": "//msm-kernel:{}".format(kernel_build_variant),
     })
 
     ddk_deps = select({
         "//build/kernel/kleaf:socrepo_true":[
-            "//vendor/sony/pdx267:all_headers",
-            "//vendor/sony/pdx267:{}/drivers/soc/qcom/qti_pmic_glink".format(kernel_build_variant),
+            "//vendor/sony/sm8850:all_headers",
+            "//vendor/sony/sm8850:{}/drivers/soc/qcom/qti_pmic_glink".format(kernel_build_variant),
         ],
         "//build/kernel/kleaf:socrepo_false": ["//msm-kernel:all_headers"],
     })

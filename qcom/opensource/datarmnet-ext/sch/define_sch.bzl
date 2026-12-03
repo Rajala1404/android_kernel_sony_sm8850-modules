@@ -6,12 +6,12 @@ def define_sch(target, variant):
     include_base = "../../../{}".format(native.package_name())
 
     deps_sch = select({
-	"//build/qcom_build_extensions:qtisocrepo_true": ["//vendor/sony/pdx267:all_headers"],
+	"//build/qcom_build_extensions:qtisocrepo_true": ["//vendor/sony/sm8850:all_headers"],
 	"//build/qcom_build_extensions:qtisocrepo_false": ["//msm-kernel:all_headers"],
     })
 
     kernel_build = select({
-	"//build/qcom_build_extensions:qtisocrepo_true": "//vendor/sony/pdx267:{}_base_kernel".format(kernel_build_variant),
+	"//build/qcom_build_extensions:qtisocrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(kernel_build_variant),
 	"//build/qcom_build_extensions:qtisocrepo_false": "//msm-kernel:{}".format(kernel_build_variant),
     })
 

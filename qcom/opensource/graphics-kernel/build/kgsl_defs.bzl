@@ -92,23 +92,23 @@ def external_deps(target, variant):
     # Add msm_hw_fence in the dependency and defconfig lists for targets that use it
     if target in [ "pineapple" ]:
         deplist = deplist + [
-            "//vendor/sony/pdx267-modules/qcom/opensource/mm-drivers/hw_fence:{}_msm_hw_fence".format(tv),
-            "//vendor/sony/pdx267-modules/qcom/opensource/mm-drivers/hw_fence:hw_fence_headers"
+            "//vendor/sony/sm8850-modules/qcom/opensource/mm-drivers/hw_fence:{}_msm_hw_fence".format(tv),
+            "//vendor/sony/sm8850-modules/qcom/opensource/mm-drivers/hw_fence:hw_fence_headers"
             ]
         defconfigs = defconfigs + [
-            "//vendor/sony/pdx267-modules/qcom/opensource/mm-drivers/hw_fence:defconfig"
+            "//vendor/sony/sm8850-modules/qcom/opensource/mm-drivers/hw_fence:defconfig"
             ]
 
     # Add synx-kernel in the dependency list for targets that use it for hardware fences
     if target in [ "sun", "niobe", "seraph", "canoe" ]:
         deplist = deplist + [
-            "//vendor/sony/pdx267-modules/qcom/opensource/synx-kernel:{}_modules".format(tv),
-            "//vendor/sony/pdx267-modules/qcom/opensource/synx-kernel:synx_headers"
+            "//vendor/sony/sm8850-modules/qcom/opensource/synx-kernel:{}_modules".format(tv),
+            "//vendor/sony/sm8850-modules/qcom/opensource/synx-kernel:synx_headers"
             ]
 
     if target in [ "monaco", "parrot", "vienna", "lahaina", "bengal" ]:
         deplist = deplist + [
-            "//vendor/sony/pdx267-modules/qcom/opensource/mm-drivers/hw_fence:hw_fence_headers"
+            "//vendor/sony/sm8850-modules/qcom/opensource/mm-drivers/hw_fence:hw_fence_headers"
             ]
 
     native.genrule(
@@ -127,12 +127,12 @@ def define_target_variant_module(target, variant):
     if target in [ "neo-la" ]:
         kernel_build = select({
             "//build/kernel/kleaf:microxr_kernel_build_true": "//:target_kernel_build",
-            "//build/kernel/kleaf:socrepo_true": "//vendor/sony/pdx267:{}_base_kernel".format(tv),
+            "//build/kernel/kleaf:socrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(tv),
             "//conditions:default": "//msm-kernel:{}".format(tv),
         })
     else:
         kernel_build = select({
-            "//build/kernel/kleaf:socrepo_true": "//vendor/sony/pdx267:{}_base_kernel".format(tv),
+            "//build/kernel/kleaf:socrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(tv),
             "//build/kernel/kleaf:socrepo_false": "//msm-kernel:{}".format(tv),
         })
 
@@ -140,26 +140,26 @@ def define_target_variant_module(target, variant):
 
     ddk_deps = select({
                 "//build/kernel/kleaf:socrepo_true": [
-                  "//vendor/sony/pdx267:all_headers",
-                  "//vendor/sony/pdx267:{}/drivers/clk/qcom/clk-qcom".format(tv),
-                  "//vendor/sony/pdx267:{}/drivers/devfreq/governor_msm_adreno_tz".format(tv),
-                  "//vendor/sony/pdx267:{}/drivers/firmware/qcom/qcom-scm".format(tv),
-                  "//vendor/sony/pdx267:{}/drivers/hwtracing/coresight/coresight".format(tv),
-                  "//vendor/sony/pdx267:{}/drivers/iommu/qcom_iommu_util".format(tv),
-                  "//vendor/sony/pdx267:{}/drivers/remoteproc/qcom_q6v5_pas".format(tv),
-                  "//vendor/sony/pdx267:{}/drivers/soc/qcom/cmd-db".format(tv),
-                  "//vendor/sony/pdx267:{}/drivers/soc/qcom/dcvs/qcom-dcvs".format(tv),
-                  "//vendor/sony/pdx267:{}/drivers/soc/qcom/llcc-qcom".format(tv),
-                  "//vendor/sony/pdx267:{}/drivers/soc/qcom/mdt_loader".format(tv),
-                  "//vendor/sony/pdx267:{}/drivers/soc/qcom/mem_buf/mem_buf_dev".format(tv),
-                  "//vendor/sony/pdx267:{}/drivers/soc/qcom/minidump".format(tv),
-                  "//vendor/sony/pdx267:{}/drivers/soc/qcom/msm_performance".format(tv),
-                  "//vendor/sony/pdx267:{}/drivers/soc/qcom/qcom_aoss".format(tv),
-                  "//vendor/sony/pdx267:{}/drivers/soc/qcom/qcom_va_minidump".format(tv),
-                  "//vendor/sony/pdx267:{}/drivers/soc/qcom/secure_buffer".format(tv),
-                  "//vendor/sony/pdx267:{}/drivers/soc/qcom/socinfo".format(tv),
-                  "//vendor/sony/pdx267:{}/kernel/msm_sysstats".format(tv),
-                  "//vendor/sony/pdx267-modules/qcom/opensource/securemsm-kernel:{}_smcinvoke_dlkm".format(tv),
+                  "//vendor/sony/sm8850:all_headers",
+                  "//vendor/sony/sm8850:{}/drivers/clk/qcom/clk-qcom".format(tv),
+                  "//vendor/sony/sm8850:{}/drivers/devfreq/governor_msm_adreno_tz".format(tv),
+                  "//vendor/sony/sm8850:{}/drivers/firmware/qcom/qcom-scm".format(tv),
+                  "//vendor/sony/sm8850:{}/drivers/hwtracing/coresight/coresight".format(tv),
+                  "//vendor/sony/sm8850:{}/drivers/iommu/qcom_iommu_util".format(tv),
+                  "//vendor/sony/sm8850:{}/drivers/remoteproc/qcom_q6v5_pas".format(tv),
+                  "//vendor/sony/sm8850:{}/drivers/soc/qcom/cmd-db".format(tv),
+                  "//vendor/sony/sm8850:{}/drivers/soc/qcom/dcvs/qcom-dcvs".format(tv),
+                  "//vendor/sony/sm8850:{}/drivers/soc/qcom/llcc-qcom".format(tv),
+                  "//vendor/sony/sm8850:{}/drivers/soc/qcom/mdt_loader".format(tv),
+                  "//vendor/sony/sm8850:{}/drivers/soc/qcom/mem_buf/mem_buf_dev".format(tv),
+                  "//vendor/sony/sm8850:{}/drivers/soc/qcom/minidump".format(tv),
+                  "//vendor/sony/sm8850:{}/drivers/soc/qcom/msm_performance".format(tv),
+                  "//vendor/sony/sm8850:{}/drivers/soc/qcom/qcom_aoss".format(tv),
+                  "//vendor/sony/sm8850:{}/drivers/soc/qcom/qcom_va_minidump".format(tv),
+                  "//vendor/sony/sm8850:{}/drivers/soc/qcom/secure_buffer".format(tv),
+                  "//vendor/sony/sm8850:{}/drivers/soc/qcom/socinfo".format(tv),
+                  "//vendor/sony/sm8850:{}/kernel/msm_sysstats".format(tv),
+                  "//vendor/sony/sm8850-modules/qcom/opensource/securemsm-kernel:{}_smcinvoke_dlkm".format(tv),
                 ],
                 "//build/kernel/kleaf:socrepo_false": [ "//msm-kernel:all_headers" ],
         })

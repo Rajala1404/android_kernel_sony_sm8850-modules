@@ -5,4 +5,4 @@ if [ ! -f ${CURRENT_FILE} ]
 then
     touch ${CURRENT_FILE}
 fi
-hidl-gen -Lhash -rvendor.shadowcreator.hardware.nordic:vendor/sony/pdx267-modules/qcom/opensource/ecosw/nordic_hal $PACKAGE >> ${CURRENT_FILE}
+hidl-gen -Lhash -rvendor.shadowcreator.hardware.nordic:vendor/sony/sm8850-modules/qcom/opensource/ecosw/nordic_hal $PACKAGE >> ${CURRENT_FILE}

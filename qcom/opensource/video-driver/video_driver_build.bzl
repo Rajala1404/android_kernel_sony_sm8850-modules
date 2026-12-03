@@ -61,23 +61,23 @@ def define_target_variant_modules(target, variant, registry, modules, config_opt
     deps = []
     all_module_deps = select({
         "//build/qcom_build_extensions:qtisocrepo_true": [
-            "//vendor/sony/pdx267:all_headers",
-            "//vendor/sony/pdx267:{}/drivers/firmware/qcom/qcom-scm".format(kernel_build),
-            "//vendor/sony/pdx267:{}/drivers/clk/qcom/clk-qcom".format(kernel_build),
-            "//vendor/sony/pdx267:{}/drivers/soc/qcom/mdt_loader".format(kernel_build),
-            "//vendor/sony/pdx267:{}/drivers/soc/qcom/llcc-qcom".format(kernel_build),
-            "//vendor/sony/pdx267:{}/drivers/soc/qcom/mem_buf/mem_buf_dev".format(kernel_build),
-            "//vendor/sony/pdx267:{}/drivers/soc/qcom/qcom_va_minidump".format(kernel_build),
-            "//vendor/sony/pdx267:{}/drivers/soc/qcom/minidump".format(kernel_build),
-            "//vendor/sony/pdx267:{}/drivers/soc/qcom/socinfo".format(kernel_build),
-            "//vendor/sony/pdx267:{}/drivers/iommu/msm_dma_iommu_mapping".format(kernel_build),
+            "//vendor/sony/sm8850:all_headers",
+            "//vendor/sony/sm8850:{}/drivers/firmware/qcom/qcom-scm".format(kernel_build),
+            "//vendor/sony/sm8850:{}/drivers/clk/qcom/clk-qcom".format(kernel_build),
+            "//vendor/sony/sm8850:{}/drivers/soc/qcom/mdt_loader".format(kernel_build),
+            "//vendor/sony/sm8850:{}/drivers/soc/qcom/llcc-qcom".format(kernel_build),
+            "//vendor/sony/sm8850:{}/drivers/soc/qcom/mem_buf/mem_buf_dev".format(kernel_build),
+            "//vendor/sony/sm8850:{}/drivers/soc/qcom/qcom_va_minidump".format(kernel_build),
+            "//vendor/sony/sm8850:{}/drivers/soc/qcom/minidump".format(kernel_build),
+            "//vendor/sony/sm8850:{}/drivers/soc/qcom/socinfo".format(kernel_build),
+            "//vendor/sony/sm8850:{}/drivers/iommu/msm_dma_iommu_mapping".format(kernel_build),
         ],
         "//build/qcom_build_extensions:qtisocrepo_false": [
             "//msm-kernel:all_headers",
         ],
     })
     kernel_build_label = select({
-        "//build/qcom_build_extensions:qtisocrepo_true": "//vendor/sony/pdx267:{}_base_kernel".format(kernel_build),
+        "//build/qcom_build_extensions:qtisocrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(kernel_build),
         "//build/qcom_build_extensions:qtisocrepo_false": "//msm-kernel:{}".format(kernel_build),
     })
 
@@ -130,23 +130,23 @@ def define_lunch_target_variant_modules(target, variant, registry, modules, lunc
     deps = []
     all_module_deps = select({
         "//build/qcom_build_extensions:qtisocrepo_true": [
-            "//vendor/sony/pdx267:all_headers",
-            "//vendor/sony/pdx267:{}/drivers/firmware/qcom/qcom-scm".format(kernel_build),
-            "//vendor/sony/pdx267:{}/drivers/clk/qcom/clk-qcom".format(kernel_build),
-            "//vendor/sony/pdx267:{}/drivers/soc/qcom/mdt_loader".format(kernel_build),
-            "//vendor/sony/pdx267:{}/drivers/soc/qcom/llcc-qcom".format(kernel_build),
-            "//vendor/sony/pdx267:{}/drivers/soc/qcom/mem_buf/mem_buf_dev".format(kernel_build),
-            "//vendor/sony/pdx267:{}/drivers/soc/qcom/qcom_va_minidump".format(kernel_build),
-            "//vendor/sony/pdx267:{}/drivers/soc/qcom/minidump".format(kernel_build),
-            "//vendor/sony/pdx267:{}/drivers/soc/qcom/socinfo".format(kernel_build),
-            "//vendor/sony/pdx267:{}/drivers/iommu/msm_dma_iommu_mapping".format(kernel_build),
+            "//vendor/sony/sm8850:all_headers",
+            "//vendor/sony/sm8850:{}/drivers/firmware/qcom/qcom-scm".format(kernel_build),
+            "//vendor/sony/sm8850:{}/drivers/clk/qcom/clk-qcom".format(kernel_build),
+            "//vendor/sony/sm8850:{}/drivers/soc/qcom/mdt_loader".format(kernel_build),
+            "//vendor/sony/sm8850:{}/drivers/soc/qcom/llcc-qcom".format(kernel_build),
+            "//vendor/sony/sm8850:{}/drivers/soc/qcom/mem_buf/mem_buf_dev".format(kernel_build),
+            "//vendor/sony/sm8850:{}/drivers/soc/qcom/qcom_va_minidump".format(kernel_build),
+            "//vendor/sony/sm8850:{}/drivers/soc/qcom/minidump".format(kernel_build),
+            "//vendor/sony/sm8850:{}/drivers/soc/qcom/socinfo".format(kernel_build),
+            "//vendor/sony/sm8850:{}/drivers/iommu/msm_dma_iommu_mapping".format(kernel_build),
         ],
         "//build/qcom_build_extensions:qtisocrepo_false": [
             "//msm-kernel:all_headers",
         ],
     })
     kernel_build_label = select({
-        "//build/qcom_build_extensions:qtisocrepo_true": "//vendor/sony/pdx267:{}_base_kernel".format(kernel_build),
+        "//build/qcom_build_extensions:qtisocrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(kernel_build),
         "//build/qcom_build_extensions:qtisocrepo_false": "//msm-kernel:{}".format(kernel_build),
     })
 

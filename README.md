@@ -1,7 +1,7 @@
 # Sony pdx267 — kernel modules
 
 Внешние модули для GKI 6.12.69 и Sony XQ-GE54 / SM8850.
-Путь в kernel workspace: **`vendor/sony/pdx267-modules`**.
+Путь в kernel workspace: **`vendor/sony/sm8850-modules`**.
 
 ## Исходники
 
@@ -18,12 +18,12 @@ WLAN/Wonder используют согласованный публичный/a
 ## Прямая сборка
 
 Bazel labels и Kbuild references указывают на окончательные пути
-`vendor/sony/pdx267{,-modules,-devicetrees}`. В девяти trace headers
+`vendor/sony/sm8850{,-modules,-devicetrees}`. В девяти trace headers
 исправлены пути повторного включения заголовков. Staging-копирование
 через прежний `prepare-workspace.py` больше не требуется.
 
 Сборку запускает device `kernel-native.mk` через platform target
-`//vendor/sony/pdx267/lineage:lineage_dist`. Нужны соседние platform,
+`//vendor/sony/sm8850/lineage:lineage_dist`. Нужны соседние platform,
 devicetrees, закреплённый AOSP common и Sony/DDK Kleaf с toolchains.
 Camera собирается с `project_name=canoe`, Wonder включён.
 FELS и MMC error logger исключены; hardware actions display/charging сохранены.

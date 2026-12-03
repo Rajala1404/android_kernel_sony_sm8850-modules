@@ -1,26 +1,26 @@
 load("//build/kernel/kleaf:kernel.bzl", "ddk_module")
 load("//build/bazel_common_rules/dist:dist.bzl", "copy_to_dist_dir")
-load("//vendor/sony/pdx267-modules/qcom/opensource/mm-drivers:target_variants.bzl", "get_all_variants")
+load("//vendor/sony/sm8850-modules/qcom/opensource/mm-drivers:target_variants.bzl", "get_all_variants")
 
 def _define_module(target, variant):
     tv = "{}_{}".format(target, variant)
 
     deps = select({
         "//build/kernel/kleaf:socrepo_true": [
-            "//vendor/sony/pdx267:all_headers",
-            "//vendor/sony/pdx267:{}/drivers/remoteproc/rproc_qcom_common".format(tv),
-            "//vendor/sony/pdx267:{}/drivers/remoteproc/qcom_q6v5_pas".format(tv),
-            "//vendor/sony/pdx267:{}/drivers/virt/gunyah/gh_dbl".format(tv),
-            "//vendor/sony/pdx267:{}/drivers/virt/gunyah/gh_rm_drv".format(tv),
-            "//vendor/sony/pdx267:{}/drivers/firmware/qcom/qcom-scm".format(tv),
-            "//vendor/sony/pdx267:{}/drivers/soc/qcom/hab/msm_hab".format(tv),
+            "//vendor/sony/sm8850:all_headers",
+            "//vendor/sony/sm8850:{}/drivers/remoteproc/rproc_qcom_common".format(tv),
+            "//vendor/sony/sm8850:{}/drivers/remoteproc/qcom_q6v5_pas".format(tv),
+            "//vendor/sony/sm8850:{}/drivers/virt/gunyah/gh_dbl".format(tv),
+            "//vendor/sony/sm8850:{}/drivers/virt/gunyah/gh_rm_drv".format(tv),
+            "//vendor/sony/sm8850:{}/drivers/firmware/qcom/qcom-scm".format(tv),
+            "//vendor/sony/sm8850:{}/drivers/soc/qcom/hab/msm_hab".format(tv),
         ],
         "//build/kernel/kleaf:socrepo_false": [
             "//msm-kernel:all_headers",
         ],
     })
     kernel_build = select({
-        "//build/kernel/kleaf:socrepo_true": "//vendor/sony/pdx267:{}_base_kernel".format(tv),
+        "//build/kernel/kleaf:socrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(tv),
         "//build/kernel/kleaf:socrepo_false": "//msm-kernel:{}".format(tv),
     })
 
@@ -56,8 +56,8 @@ def _define_module(target, variant):
             }
         },
         deps = deps + [
-            "//vendor/sony/pdx267-modules/qcom/opensource/synx-kernel:synx_headers",
-            "//vendor/sony/pdx267-modules/qcom/opensource/mm-drivers:mm_drivers_headers",
+            "//vendor/sony/sm8850-modules/qcom/opensource/synx-kernel:synx_headers",
+            "//vendor/sony/sm8850-modules/qcom/opensource/mm-drivers:mm_drivers_headers",
         ],
         kernel_build = kernel_build,
     )

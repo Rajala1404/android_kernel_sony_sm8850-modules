@@ -1,4 +1,4 @@
-DSP_KERNEL_ROOT=$(ROOTDIR)vendor/sony/pdx267-modules/qcom/opensource/dsp-kernel
+DSP_KERNEL_ROOT=$(ROOTDIR)vendor/sony/sm8850-modules/qcom/opensource/dsp-kernel
 KBUILD_OPTIONS := DSP_KERNEL_ROOT=$(DSP_KERNEL_ROOT) CONFIG_QCOM_FASTRPC_TRUSTED=m
 
 ifeq ($(TARGET_SUPPORT),genericarmv8)

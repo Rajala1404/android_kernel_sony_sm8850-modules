@@ -58,19 +58,19 @@ def define_target_variant_modules(target, variant, registry, modules, config_opt
     kernel_build = "{}_{}".format(target, variant)
 
     headers = select({
-        "//build/qcom_build_extensions:qtisocrepo_true": ["//vendor/sony/pdx267:all_headers"],
+        "//build/qcom_build_extensions:qtisocrepo_true": ["//vendor/sony/sm8850:all_headers"],
         "//build/qcom_build_extensions:qtisocrepo_false": ["//msm-kernel:all_headers"],
     })
     kernel_build_label = select({
-        "//build/qcom_build_extensions:qtisocrepo_true": "//vendor/sony/pdx267:{}_base_kernel".format(kernel_build),
+        "//build/qcom_build_extensions:qtisocrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(kernel_build),
         "//build/qcom_build_extensions:qtisocrepo_false": "//msm-kernel:{}".format(kernel_build),
     })
 
     deps = select({
         "//build/qcom_build_extensions:qtisocrepo_true": [
-            "//vendor/sony/pdx267:{}/kernel/trace/qcom_ipc_logging".format(kernel_build),
-            "//vendor/sony/pdx267:{}/drivers/remoteproc/rproc_qcom_common".format(kernel_build),
-            "//vendor/sony/pdx267:{}/drivers/remoteproc/qcom_spss".format(kernel_build),
+            "//vendor/sony/sm8850:{}/kernel/trace/qcom_ipc_logging".format(kernel_build),
+            "//vendor/sony/sm8850:{}/drivers/remoteproc/rproc_qcom_common".format(kernel_build),
+            "//vendor/sony/sm8850:{}/drivers/remoteproc/qcom_spss".format(kernel_build),
         ],
         "//build/qcom_build_extensions:qtisocrepo_false": ["//msm-kernel:all_headers"],
     })
@@ -98,7 +98,7 @@ def define_target_variant_modules(target, variant, registry, modules, config_opt
     copy_to_dist_dir(
         name = "{}_spu-drivers_dist".format(kernel_build),
         data = all_module_rules,
-        dist_dir = "../vendor/sony/pdx267-modules/qcom/opensource/spu-drivers/out", ## TODO
+        dist_dir = "../vendor/sony/sm8850-modules/qcom/opensource/spu-drivers/out", ## TODO
         flat = True,
         wipe_dist_dir = False,
         allow_duplicate_filenames = False,

@@ -8,7 +8,7 @@ TARGET_MMRM_ENABLE := true
 endif
 
 ifeq ($(TARGET_MMRM_ENABLE),true)
-MMRM_BLD_DIR := $(shell pwd)/vendor/sony/pdx267-modules/qcom/opensource/mmrm-driver
+MMRM_BLD_DIR := $(shell pwd)/vendor/sony/sm8850-modules/qcom/opensource/mmrm-driver
 
 # Build msm-mmrm.ko
 ###########################################################

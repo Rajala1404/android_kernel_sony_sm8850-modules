@@ -6,7 +6,7 @@ include $(CLEAR_VARS)
 ifneq ($(findstring vendor,$(LOCAL_PATH)),)
 
 ifneq ($(findstring opensource,$(LOCAL_PATH)),)
-	MSM_EXT_DISPLAY_BLD_DIR := $(TOP)/vendor/sony/pdx267-modules/qcom/opensource/mm-drivers/msm_ext_display
+	MSM_EXT_DISPLAY_BLD_DIR := $(TOP)/vendor/sony/sm8850-modules/qcom/opensource/mm-drivers/msm_ext_display
 endif # opensource
 
 DLKM_DIR := $(TOP)/device/qcom/common/dlkm

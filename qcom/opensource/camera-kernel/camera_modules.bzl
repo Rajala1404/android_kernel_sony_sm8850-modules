@@ -11,19 +11,19 @@ def _define_module(target, variant):
         "//build/kernel/kleaf:socrepo_true": [
             ":camera_headers",
             ":camera_banner",
-            "//vendor/sony/pdx267:all_headers",
-            "//vendor/sony/pdx267:{}/drivers/firmware/qcom/qcom-scm".format(tv),
-            "//vendor/sony/pdx267:{}/drivers/iommu/qcom_iommu_util".format(tv),
-            "//vendor/sony/pdx267:{}/drivers/soc/qcom/mem_buf/mem_buf_dev".format(tv),
-            "//vendor/sony/pdx267:{}/drivers/soc/qcom/crm-v2".format(tv),
-            "//vendor/sony/pdx267:{}/drivers/clk/qcom/clk-qcom".format(tv),
-            "//vendor/sony/pdx267:{}/drivers/soc/qcom/qcom_rpmh".format(tv),
-            "//vendor/sony/pdx267:{}/drivers/soc/qcom/socinfo".format(tv),
-            "//vendor/sony/pdx267:{}/drivers/soc/qcom/llcc-qcom".format(tv),
-            "//vendor/sony/pdx267:{}/drivers/soc/qcom/mdt_loader".format(tv),
-            "//vendor/sony/pdx267:{}/drivers/leds/flash/leds-qcom-flash".format(tv),
-            "//vendor/sony/pdx267:{}/drivers/soc/qcom/qcom_va_minidump".format(tv),
-            "//vendor/sony/pdx267:{}/drivers/leds/leds-qti-flash".format(tv),
+            "//vendor/sony/sm8850:all_headers",
+            "//vendor/sony/sm8850:{}/drivers/firmware/qcom/qcom-scm".format(tv),
+            "//vendor/sony/sm8850:{}/drivers/iommu/qcom_iommu_util".format(tv),
+            "//vendor/sony/sm8850:{}/drivers/soc/qcom/mem_buf/mem_buf_dev".format(tv),
+            "//vendor/sony/sm8850:{}/drivers/soc/qcom/crm-v2".format(tv),
+            "//vendor/sony/sm8850:{}/drivers/clk/qcom/clk-qcom".format(tv),
+            "//vendor/sony/sm8850:{}/drivers/soc/qcom/qcom_rpmh".format(tv),
+            "//vendor/sony/sm8850:{}/drivers/soc/qcom/socinfo".format(tv),
+            "//vendor/sony/sm8850:{}/drivers/soc/qcom/llcc-qcom".format(tv),
+            "//vendor/sony/sm8850:{}/drivers/soc/qcom/mdt_loader".format(tv),
+            "//vendor/sony/sm8850:{}/drivers/leds/flash/leds-qcom-flash".format(tv),
+            "//vendor/sony/sm8850:{}/drivers/soc/qcom/qcom_va_minidump".format(tv),
+            "//vendor/sony/sm8850:{}/drivers/leds/leds-qti-flash".format(tv),
         ],
         "//build/kernel/kleaf:socrepo_false": [
             ":camera_headers",
@@ -33,7 +33,7 @@ def _define_module(target, variant):
     })
 
     kernel_build = select({
-        "//build/kernel/kleaf:socrepo_true": "//vendor/sony/pdx267:{}_base_kernel".format(tv),
+        "//build/kernel/kleaf:socrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(tv),
         "//build/kernel/kleaf:socrepo_false": "//msm-kernel:{}".format(tv),
     })
 
@@ -52,33 +52,33 @@ def _define_module(target, variant):
 
     if target == "pineapple":
         deps.extend([
-            "//vendor/sony/pdx267-modules/qcom/opensource/synx-kernel:synx_headers",
-            "//vendor/sony/pdx267-modules/qcom/opensource/synx-kernel:{}_modules".format(tv),
-            "//vendor/sony/pdx267-modules/qcom/opensource/securemsm-kernel:smcinvoke_kernel_headers",
-            "//vendor/sony/pdx267-modules/qcom/opensource/securemsm-kernel:smmu_proxy_headers",
-            "//vendor/sony/pdx267-modules/qcom/opensource/securemsm-kernel:{}_smcinvoke_dlkm".format(tv),
-            "//vendor/sony/pdx267-modules/qcom/opensource/securemsm-kernel:{}_smmu_proxy_dlkm".format(tv),
-            "//vendor/sony/pdx267-modules/qcom/opensource/mmrm-driver:{}_mmrm_driver".format(tv),
+            "//vendor/sony/sm8850-modules/qcom/opensource/synx-kernel:synx_headers",
+            "//vendor/sony/sm8850-modules/qcom/opensource/synx-kernel:{}_modules".format(tv),
+            "//vendor/sony/sm8850-modules/qcom/opensource/securemsm-kernel:smcinvoke_kernel_headers",
+            "//vendor/sony/sm8850-modules/qcom/opensource/securemsm-kernel:smmu_proxy_headers",
+            "//vendor/sony/sm8850-modules/qcom/opensource/securemsm-kernel:{}_smcinvoke_dlkm".format(tv),
+            "//vendor/sony/sm8850-modules/qcom/opensource/securemsm-kernel:{}_smmu_proxy_dlkm".format(tv),
+            "//vendor/sony/sm8850-modules/qcom/opensource/mmrm-driver:{}_mmrm_driver".format(tv),
         ])
     if target == "sun":
         deps.extend([
-            "//vendor/sony/pdx267-modules/qcom/opensource/synx-kernel:synx_headers",
-            "//vendor/sony/pdx267-modules/qcom/opensource/synx-kernel:{}_modules".format(tv),
-            "//vendor/sony/pdx267-modules/qcom/opensource/securemsm-kernel:smcinvoke_kernel_headers",
-            "//vendor/sony/pdx267-modules/qcom/opensource/securemsm-kernel:smmu_proxy_headers",
-            "//vendor/sony/pdx267-modules/qcom/opensource/securemsm-kernel:{}_smcinvoke_dlkm".format(tv),
-            "//vendor/sony/pdx267-modules/qcom/opensource/securemsm-kernel:{}_smmu_proxy_dlkm".format(tv),
-            "//vendor/sony/pdx267-modules/qcom/opensource/mmrm-driver:{}_mmrm_driver".format(tv),
+            "//vendor/sony/sm8850-modules/qcom/opensource/synx-kernel:synx_headers",
+            "//vendor/sony/sm8850-modules/qcom/opensource/synx-kernel:{}_modules".format(tv),
+            "//vendor/sony/sm8850-modules/qcom/opensource/securemsm-kernel:smcinvoke_kernel_headers",
+            "//vendor/sony/sm8850-modules/qcom/opensource/securemsm-kernel:smmu_proxy_headers",
+            "//vendor/sony/sm8850-modules/qcom/opensource/securemsm-kernel:{}_smcinvoke_dlkm".format(tv),
+            "//vendor/sony/sm8850-modules/qcom/opensource/securemsm-kernel:{}_smmu_proxy_dlkm".format(tv),
+            "//vendor/sony/sm8850-modules/qcom/opensource/mmrm-driver:{}_mmrm_driver".format(tv),
         ])
     if target == "canoe":
         deps.extend([
-           "//vendor/sony/pdx267-modules/qcom/opensource/synx-kernel:synx_headers",
-            "//vendor/sony/pdx267-modules/qcom/opensource/synx-kernel:{}_modules".format(tv),
-            "//vendor/sony/pdx267-modules/qcom/opensource/securemsm-kernel:smcinvoke_kernel_headers",
-            "//vendor/sony/pdx267-modules/qcom/opensource/securemsm-kernel:smmu_proxy_headers",
-            "//vendor/sony/pdx267-modules/qcom/opensource/securemsm-kernel:{}_smcinvoke_dlkm".format(tv),
-            "//vendor/sony/pdx267-modules/qcom/opensource/securemsm-kernel:{}_smmu_proxy_dlkm".format(tv),
-			"//vendor/sony/pdx267-modules/qcom/opensource/mmrm-driver:{}_mmrm_driver".format(tv),
+           "//vendor/sony/sm8850-modules/qcom/opensource/synx-kernel:synx_headers",
+            "//vendor/sony/sm8850-modules/qcom/opensource/synx-kernel:{}_modules".format(tv),
+            "//vendor/sony/sm8850-modules/qcom/opensource/securemsm-kernel:smcinvoke_kernel_headers",
+            "//vendor/sony/sm8850-modules/qcom/opensource/securemsm-kernel:smmu_proxy_headers",
+            "//vendor/sony/sm8850-modules/qcom/opensource/securemsm-kernel:{}_smcinvoke_dlkm".format(tv),
+            "//vendor/sony/sm8850-modules/qcom/opensource/securemsm-kernel:{}_smmu_proxy_dlkm".format(tv),
+			"//vendor/sony/sm8850-modules/qcom/opensource/mmrm-driver:{}_mmrm_driver".format(tv),
         ])
     ddk_module(
         name = "{}_camera".format(tv),

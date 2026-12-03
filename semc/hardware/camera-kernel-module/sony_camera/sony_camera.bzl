@@ -9,7 +9,7 @@ def define_sony_camera(target, variant):
     base_deps = select({
         "//build/kernel/kleaf:socrepo_true": [
             ":sony_camera_headers",
-            "//vendor/sony/pdx267:all_headers",
+            "//vendor/sony/sm8850:all_headers",
         ],
         "//build/kernel/kleaf:socrepo_false": [
             ":sony_camera_headers",
@@ -17,11 +17,11 @@ def define_sony_camera(target, variant):
         ],
     })
     deps.extend([
-        "//vendor/sony/pdx267-modules/qcom/opensource/camera-kernel:camera_headers",
-        "//vendor/sony/pdx267-modules/qcom/opensource/camera-kernel:{}_camera".format(tv),
+        "//vendor/sony/sm8850-modules/qcom/opensource/camera-kernel:camera_headers",
+        "//vendor/sony/sm8850-modules/qcom/opensource/camera-kernel:{}_camera".format(tv),
     ])
     kernel_build = select({
-        "//build/kernel/kleaf:socrepo_true": "//vendor/sony/pdx267:{}_base_kernel".format(tv),
+        "//build/kernel/kleaf:socrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(tv),
         "//build/kernel/kleaf:socrepo_false": "//msm-kernel:{}".format(tv),
     })
     ddk_module(

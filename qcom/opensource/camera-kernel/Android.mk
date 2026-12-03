@@ -16,7 +16,7 @@ DLKM_DIR := $(TOP)/device/qcom/common/dlkm
 LOCAL_MODULE_DDK_BUILD := true
 
 ifneq ($(TARGET_BOARD_PLATFORM),)
-LOCAL_MODULE_DDK_EXTRA_ARGS := "--//vendor/sony/pdx267-modules/qcom/opensource/camera-kernel:project_name=$(TARGET_BOARD_PLATFORM)"
+LOCAL_MODULE_DDK_EXTRA_ARGS := "--//vendor/sony/sm8850-modules/qcom/opensource/camera-kernel:project_name=$(TARGET_BOARD_PLATFORM)"
 endif
 
 # List of board platforms for which MMRM driver API should be enabled

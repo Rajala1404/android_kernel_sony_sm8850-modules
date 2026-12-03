@@ -61,7 +61,7 @@ endif
 ifneq ($(findstring vendor,$(LOCAL_PATH)),)
 
 ifneq ($(findstring opensource,$(LOCAL_PATH)),)
-BT_BLD_DIR := $(abspath .)/vendor/sony/pdx267-modules/qcom/opensource/bt-kernel
+BT_BLD_DIR := $(abspath .)/vendor/sony/sm8850-modules/qcom/opensource/bt-kernel
 endif # opensource
 
 DLKM_DIR := $(TOP)/device/qcom/common/dlkm

@@ -20,7 +20,7 @@ LOCAL_MODULE_KO_DIRS := msm/msm-eva.ko
 
 ifeq ($(CONFIG_CAM_PRESIL), y)
 ifneq ($(TARGET_BOARD_PLATFORM),)
-LOCAL_MODULE_DDK_EXTRA_ARGS := "--//vendor/sony/pdx267-modules/qcom/opensource/camera-kernel:project_name=$(TARGET_BOARD_PLATFORM)"
+LOCAL_MODULE_DDK_EXTRA_ARGS := "--//vendor/sony/sm8850-modules/qcom/opensource/camera-kernel:project_name=$(TARGET_BOARD_PLATFORM)"
 endif
 endif
 

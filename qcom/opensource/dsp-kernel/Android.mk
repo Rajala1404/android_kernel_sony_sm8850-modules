@@ -8,7 +8,7 @@ endif
 
 ifeq ($(FASTRPC_DLKM_ENABLED), true)
 BOARD_COMMON_DIR ?= device/qcom/common
-BOARD_OPENSOURCE_DIR ?= vendor/sony/pdx267-modules/qcom/opensource
+BOARD_OPENSOURCE_DIR ?= vendor/sony/sm8850-modules/qcom/opensource
 DLKM_DIR   := $(BOARD_COMMON_DIR)/dlkm
 
 LOCAL_PATH := $(call my-dir)

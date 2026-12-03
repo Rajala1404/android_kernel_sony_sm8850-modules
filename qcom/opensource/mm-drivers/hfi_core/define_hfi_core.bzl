@@ -1,16 +1,16 @@
 load("//build/kernel/kleaf:kernel.bzl", "ddk_module")
 load("//build/bazel_common_rules/dist:dist.bzl", "copy_to_dist_dir")
-load("//vendor/sony/pdx267-modules/qcom/opensource/mm-drivers:target_variants.bzl", "get_all_variants")
+load("//vendor/sony/sm8850-modules/qcom/opensource/mm-drivers:target_variants.bzl", "get_all_variants")
 
 def _define_module(target, variant):
     tv = "{}_{}".format(target, variant)
 
     deps = select({
         "//build/kernel/kleaf:socrepo_true": [
-            "//vendor/sony/pdx267:all_headers",
-            "//vendor/sony/pdx267:{}/drivers/firmware/qcom/qcom-scm".format(tv),
-            "//vendor/sony/pdx267:{}/drivers/soc/qcom/mdt_loader".format(tv),
-            "//vendor/sony/pdx267:{}/drivers/soc/qcom/smem".format(tv),
+            "//vendor/sony/sm8850:all_headers",
+            "//vendor/sony/sm8850:{}/drivers/firmware/qcom/qcom-scm".format(tv),
+            "//vendor/sony/sm8850:{}/drivers/soc/qcom/mdt_loader".format(tv),
+            "//vendor/sony/sm8850:{}/drivers/soc/qcom/smem".format(tv),
         ],
         "//build/kernel/kleaf:socrepo_false": [
             "//msm-kernel:all_headers",
@@ -18,7 +18,7 @@ def _define_module(target, variant):
     })
 
     kernel_build = select({
-        "//build/kernel/kleaf:socrepo_true": "//vendor/sony/pdx267:{}_base_kernel".format(tv),
+        "//build/kernel/kleaf:socrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(tv),
         "//build/kernel/kleaf:socrepo_false": "//msm-kernel:{}".format(tv),
     })
 
@@ -48,7 +48,7 @@ def _define_module(target, variant):
         defconfig = target_config,
         kconfig = "Kconfig",
         deps = deps + [
-            "//vendor/sony/pdx267-modules/qcom/opensource/mm-drivers:mm_drivers_headers",
+            "//vendor/sony/sm8850-modules/qcom/opensource/mm-drivers:mm_drivers_headers",
         ],
         kernel_build = kernel_build,
     )

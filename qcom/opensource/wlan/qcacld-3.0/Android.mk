@@ -85,7 +85,7 @@ $(info __DEBUG__ Building for TARGET_BOARD_PLATFORM = $(TARGET_BOARD_PLATFORM))
 
 LOCAL_PATH := $(call my-dir)
 $(call wlog,LOCAL_PATH=$(LOCAL_PATH))
-BOARD_OPENSOURCE_DIR ?= vendor/sony/pdx267-modules/qcom/opensource
+BOARD_OPENSOURCE_DIR ?= vendor/sony/sm8850-modules/qcom/opensource
 
 ENABLE_QCACLD := true
 ifeq ($(TARGET_USES_QMAA), true)

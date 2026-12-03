@@ -60,12 +60,12 @@ register_bt_modules(
     srcs = ["btpower.c"],
     config_deps = {
 		    "CONFIG_BT_HW_SECURE_DISABLE": [ ":smcinvoke_kernel_headers",
-            "//vendor/sony/pdx267-modules/qcom/opensource/securemsm-kernel:%b_smcinvoke_dlkm",
+            "//vendor/sony/sm8850-modules/qcom/opensource/securemsm-kernel:%b_smcinvoke_dlkm",
         ]
     },
     deps = [
-        "//vendor/sony/pdx267-modules/qcom/opensource/wlan/platform:all-wlan-platform-headers",
-        "//vendor/sony/pdx267-modules/qcom/opensource/wlan/platform:%b_cnss_utils",
+        "//vendor/sony/sm8850-modules/qcom/opensource/wlan/platform:all-wlan-platform-headers",
+        "//vendor/sony/sm8850-modules/qcom/opensource/wlan/platform:%b_cnss_utils",
     ],
 )
 
@@ -136,8 +136,8 @@ register_bt_modules(
     ],
     deps = [
         ":%b_btpower", ":%b_btfmcodec", ":btfmcodec_headers",
-        "//vendor/sony/pdx267-modules/qcom/opensource/audio-kernel:audio_headers",
-        "//vendor/sony/pdx267-modules/qcom/opensource/audio-kernel:%b_swr_dlkm",
+        "//vendor/sony/sm8850-modules/qcom/opensource/audio-kernel:audio_headers",
+        "//vendor/sony/sm8850-modules/qcom/opensource/audio-kernel:%b_swr_dlkm",
     ],
 )
 register_bt_modules(

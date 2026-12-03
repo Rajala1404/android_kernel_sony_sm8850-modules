@@ -51,7 +51,7 @@ include $(CLEAR_VARS)
 ifneq ($(findstring vendor,$(LOCAL_PATH)),)
 
 ifneq ($(findstring opensource,$(LOCAL_PATH)),)
-       TOUCH_BLD_DIR := $(shell pwd)/vendor/sony/pdx267-modules/qcom/opensource/touch-drivers
+       TOUCH_BLD_DIR := $(shell pwd)/vendor/sony/sm8850-modules/qcom/opensource/touch-drivers
 endif # opensource
 
 DLKM_DIR := $(TOP)/device/qcom/common/dlkm

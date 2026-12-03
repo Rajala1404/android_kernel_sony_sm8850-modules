@@ -88,7 +88,7 @@ def _define_modules_for_target_variant(target, variant):
 
     if target != "sa510m" and target != "sa510m.1g":
         kernel_build = select({
-            "//build/qcom_build_extensions:qtisocrepo_true": "//vendor/sony/pdx267:{}_base_kernel".format(tv),
+            "//build/qcom_build_extensions:qtisocrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(tv),
             "//build/qcom_build_extensions:qtisocrepo_false": "//msm-kernel:{}".format(tv),
         })
     else:
@@ -120,7 +120,7 @@ def _define_modules_for_target_variant(target, variant):
             ":{}_cnss_prealloc".format(tv),
             ":{}_wlan_firmware_service".format(tv),
             ":wlan-platform-headers",
-            "//vendor/sony/pdx267-modules/google/wonder-headers:headers",
+            "//vendor/sony/sm8850-modules/google/wonder-headers:headers",
         ]
         if plat_ipc_qmi_svc_enabled:
             deps += [
@@ -129,8 +129,8 @@ def _define_modules_for_target_variant(target, variant):
         if target != "sa510m" and target != "sa510m.1g":
             deps += select({
                    "//build/qcom_build_extensions:qtisocrepo_true": [
-                      "//vendor/sony/pdx267:all_headers",
-                      "//vendor/sony/pdx267:{}/drivers/soc/qcom/qmi_helpers".format(tv),
+                      "//vendor/sony/sm8850:all_headers",
+                      "//vendor/sony/sm8850:{}/drivers/soc/qcom/qmi_helpers".format(tv),
                    ],
                    "//build/qcom_build_extensions:qtisocrepo_false": [
                       "//msm-kernel:all_headers",
@@ -142,7 +142,7 @@ def _define_modules_for_target_variant(target, variant):
         if target != "autogvm" and target != "x1e80100" and target != "sdxkova" and target != "art" and target != "sa510m" and target != "sa510m.1g":
             deps += select({
                   "//build/qcom_build_extensions:qtisocrepo_true": [
-                    "//vendor/sony/pdx267-modules/qcom/opensource/securemsm-kernel:{}_smcinvoke_dlkm".format(tv),
+                    "//vendor/sony/sm8850-modules/qcom/opensource/securemsm-kernel:{}_smcinvoke_dlkm".format(tv),
                 ],
                     "//build/qcom_build_extensions:qtisocrepo_false": [],
             })
@@ -150,24 +150,24 @@ def _define_modules_for_target_variant(target, variant):
         if target != "x1e80100" and target != "sdxkova" and target != "sa510m" and target != "sa510m.1g":
             deps += select({
                   "//build/qcom_build_extensions:qtisocrepo_true": [
-                    "//vendor/sony/pdx267:{}/kernel/trace/qcom_ipc_logging".format(tv),
-                    "//vendor/sony/pdx267:{}/drivers/soc/qcom/qcom_ramdump".format(tv),
-                    "//vendor/sony/pdx267:{}/drivers/soc/qcom/socinfo".format(tv),
-                    "//vendor/sony/pdx267:{}/drivers/soc/qcom/pdr_interface".format(tv),
-                    "//vendor/sony/pdx267:{}/drivers/remoteproc/rproc_qcom_common".format(tv),
-                    "//vendor/sony/pdx267:{}/drivers/soc/qcom/memory_dump_v2".format(tv),
-                    "//vendor/sony/pdx267:{}/drivers/soc/qcom/smem".format(tv),
-                    "//vendor/sony/pdx267:{}/drivers/bus/mhi/host/mhi".format(tv),
-                    "//vendor/sony/pdx267:{}/drivers/pinctrl/qcom/pinctrl-msm".format(tv),
-                    "//vendor/sony/pdx267:{}/drivers/soc/qcom/cmd-db".format(tv),
-                    "//vendor/sony/pdx267:{}/drivers/soc/qcom/qcom_aoss".format(tv),
-                    "//vendor/sony/pdx267:{}/drivers/pci/controller/pci-msm-drv".format(tv),
+                    "//vendor/sony/sm8850:{}/kernel/trace/qcom_ipc_logging".format(tv),
+                    "//vendor/sony/sm8850:{}/drivers/soc/qcom/qcom_ramdump".format(tv),
+                    "//vendor/sony/sm8850:{}/drivers/soc/qcom/socinfo".format(tv),
+                    "//vendor/sony/sm8850:{}/drivers/soc/qcom/pdr_interface".format(tv),
+                    "//vendor/sony/sm8850:{}/drivers/remoteproc/rproc_qcom_common".format(tv),
+                    "//vendor/sony/sm8850:{}/drivers/soc/qcom/memory_dump_v2".format(tv),
+                    "//vendor/sony/sm8850:{}/drivers/soc/qcom/smem".format(tv),
+                    "//vendor/sony/sm8850:{}/drivers/bus/mhi/host/mhi".format(tv),
+                    "//vendor/sony/sm8850:{}/drivers/pinctrl/qcom/pinctrl-msm".format(tv),
+                    "//vendor/sony/sm8850:{}/drivers/soc/qcom/cmd-db".format(tv),
+                    "//vendor/sony/sm8850:{}/drivers/soc/qcom/qcom_aoss".format(tv),
+                    "//vendor/sony/sm8850:{}/drivers/pci/controller/pci-msm-drv".format(tv),
                 ],
                     "//build/qcom_build_extensions:qtisocrepo_false": [],
             })
             deps += select({
                   "//build/qcom_build_extensions:qtisocrepo_true": [
-                    "//vendor/sony/pdx267:{}/drivers/soc/qcom/minidump".format(tv),
+                    "//vendor/sony/sm8850:{}/drivers/soc/qcom/minidump".format(tv),
                 ],
                     "//build/qcom_build_extensions:qtisocrepo_false": [],
             })
@@ -216,15 +216,15 @@ def _define_modules_for_target_variant(target, variant):
         defconfig = ":{}/{}_defconfig_generate_{}".format(module, tv, variant)
         deps = select({
                "//build/qcom_build_extensions:qtisocrepo_true": [
-                "//vendor/sony/pdx267:all_headers",
-                "//vendor/sony/pdx267:{}/kernel/trace/qcom_ipc_logging".format(tv),
-                "//vendor/sony/pdx267:{}/drivers/soc/qcom/qcom_ramdump".format(tv),
-                "//vendor/sony/pdx267:{}/drivers/soc/qcom/socinfo".format(tv),
-                "//vendor/sony/pdx267:{}/drivers/soc/qcom/pdr_interface".format(tv),
-                "//vendor/sony/pdx267:{}/drivers/remoteproc/rproc_qcom_common".format(tv),
-                "//vendor/sony/pdx267:{}/drivers/soc/qcom/qmi_helpers".format(tv),
-                "//vendor/sony/pdx267:{}/drivers/pinctrl/qcom/pinctrl-msm".format(tv),
-                "//vendor/sony/pdx267:{}/drivers/soc/qcom/qcom_aoss".format(tv),
+                "//vendor/sony/sm8850:all_headers",
+                "//vendor/sony/sm8850:{}/kernel/trace/qcom_ipc_logging".format(tv),
+                "//vendor/sony/sm8850:{}/drivers/soc/qcom/qcom_ramdump".format(tv),
+                "//vendor/sony/sm8850:{}/drivers/soc/qcom/socinfo".format(tv),
+                "//vendor/sony/sm8850:{}/drivers/soc/qcom/pdr_interface".format(tv),
+                "//vendor/sony/sm8850:{}/drivers/remoteproc/rproc_qcom_common".format(tv),
+                "//vendor/sony/sm8850:{}/drivers/soc/qcom/qmi_helpers".format(tv),
+                "//vendor/sony/sm8850:{}/drivers/pinctrl/qcom/pinctrl-msm".format(tv),
+                "//vendor/sony/sm8850:{}/drivers/soc/qcom/qcom_aoss".format(tv),
                ],
                "//build/qcom_build_extensions:qtisocrepo_false": [
                   "//msm-kernel:all_headers",
@@ -265,7 +265,7 @@ def _define_modules_for_target_variant(target, variant):
     defconfig = ":{}/{}_defconfig_generate_{}".format(module, tv, variant)
     if target != "sa510m" and target != "sa510m.1g":
         deps = select({
-            "//build/qcom_build_extensions:qtisocrepo_true": ["//vendor/sony/pdx267:all_headers"],
+            "//build/qcom_build_extensions:qtisocrepo_true": ["//vendor/sony/sm8850:all_headers"],
             "//build/qcom_build_extensions:qtisocrepo_false": ["//msm-kernel:all_headers"],
         })
     else:
@@ -310,14 +310,14 @@ def _define_modules_for_target_variant(target, variant):
 
     if target != "sa510m" and target != "sa510m.1g":
         cnss_utils_dep_list += select({
-            "//build/qcom_build_extensions:qtisocrepo_true": ["//vendor/sony/pdx267:all_headers"],
+            "//build/qcom_build_extensions:qtisocrepo_true": ["//vendor/sony/sm8850:all_headers"],
             "//build/qcom_build_extensions:qtisocrepo_false": ["//msm-kernel:all_headers"],
         })
     else:
         cnss_utils_dep_list += [ kernel_header ]
 
     if target == "sun" or target == "canoe" or target == "art" or target == "hamoa" or target == "chora":
-        cnss_utils_dep_list = cnss_utils_dep_list + ["//vendor/sony/pdx267-modules/qcom/opensource/data-kernel/drivers/smem-mailbox:{}_smem_mailbox".format(tv),]
+        cnss_utils_dep_list = cnss_utils_dep_list + ["//vendor/sony/sm8850-modules/qcom/opensource/data-kernel/drivers/smem-mailbox:{}_smem_mailbox".format(tv),]
     if target == "sdxkova":
         tgt = "target-aarch64_cortex-a53_musl"
         board = "sdx85"
@@ -343,8 +343,8 @@ def _define_modules_for_target_variant(target, variant):
     if target != "sa510m" and target != "sa510m.1g":
         deps = select({
             "//build/qcom_build_extensions:qtisocrepo_true": [
-                "//vendor/sony/pdx267:all_headers",
-                "//vendor/sony/pdx267:{}/drivers/soc/qcom/qmi_helpers".format(tv),
+                "//vendor/sony/sm8850:all_headers",
+                "//vendor/sony/sm8850:{}/drivers/soc/qcom/qmi_helpers".format(tv),
             ],
             "//build/qcom_build_extensions:qtisocrepo_false": ["//msm-kernel:all_headers"],
         })
@@ -372,9 +372,9 @@ def _define_modules_for_target_variant(target, variant):
         if target != "sa510m" and target != "sa510m.1g":
             deps = select({
                 "//build/qcom_build_extensions:qtisocrepo_true": [
-                    "//vendor/sony/pdx267:all_headers",
-                    "//vendor/sony/pdx267:{}/drivers/soc/qcom/qmi_helpers".format(tv),
-                    "//vendor/sony/pdx267:{}/kernel/trace/qcom_ipc_logging".format(tv),
+                    "//vendor/sony/sm8850:all_headers",
+                    "//vendor/sony/sm8850:{}/drivers/soc/qcom/qmi_helpers".format(tv),
+                    "//vendor/sony/sm8850:{}/kernel/trace/qcom_ipc_logging".format(tv),
                 ],
                 "//build/qcom_build_extensions:qtisocrepo_false": ["//msm-kernel:all_headers"],
             })

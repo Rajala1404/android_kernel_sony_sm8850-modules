@@ -16,7 +16,7 @@ def define_modules(target, variant):
     mod_list = []
 
     kernel_build = select({
-        "//build/qcom_build_extensions:qtisocrepo_true": "//vendor/sony/pdx267:{}_base_kernel".format(kernel_build_variant),
+        "//build/qcom_build_extensions:qtisocrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(kernel_build_variant),
         "//build/qcom_build_extensions:qtisocrepo_false": "//msm-kernel:{}".format(kernel_build_variant),
     })
 
@@ -27,9 +27,9 @@ def define_modules(target, variant):
 
     gsim_deps += select({
         "//build/qcom_build_extensions:qtisocrepo_true": [
-            "//vendor/sony/pdx267:all_headers",
-            "//vendor/sony/pdx267:{}/kernel/trace/qcom_ipc_logging".format(kernel_build_variant),
-            "//vendor/sony/pdx267:{}/drivers/soc/qcom/qcom_va_minidump".format(kernel_build_variant),
+            "//vendor/sony/sm8850:all_headers",
+            "//vendor/sony/sm8850:{}/kernel/trace/qcom_ipc_logging".format(kernel_build_variant),
+            "//vendor/sony/sm8850:{}/drivers/soc/qcom/qcom_va_minidump".format(kernel_build_variant),
         ],
         "//build/qcom_build_extensions:qtisocrepo_false": ["//msm-kernel:all_headers"],
     })
@@ -41,22 +41,22 @@ def define_modules(target, variant):
         ":ipa_headers",
         ":ipa_clients",
         ":{}_gsim".format(kernel_build_variant),
-        "//vendor/sony/pdx267-modules/qcom/opensource/datarmnet-ext/mem:{}_rmnet_mem".format(kernel_build_variant),
+        "//vendor/sony/sm8850-modules/qcom/opensource/datarmnet-ext/mem:{}_rmnet_mem".format(kernel_build_variant),
     ]
 
     ipam_deps += select({
         "//build/qcom_build_extensions:qtisocrepo_true": [
-            "//vendor/sony/pdx267:all_headers",
-            "//vendor/sony/pdx267:{}/drivers/soc/qcom/mdt_loader".format(kernel_build_variant),
-            "//vendor/sony/pdx267:{}/kernel/trace/qcom_ipc_logging".format(kernel_build_variant),
-            "//vendor/sony/pdx267:{}/drivers/firmware/qcom/qcom-scm".format(kernel_build_variant),
-            "//vendor/sony/pdx267:{}/drivers/iommu/qcom_iommu_util".format(kernel_build_variant),
-            "//vendor/sony/pdx267:{}/drivers/soc/qcom/smem".format(kernel_build_variant),
-            "//vendor/sony/pdx267:{}/drivers/soc/qcom/qcom_ramdump".format(kernel_build_variant),
-            "//vendor/sony/pdx267:{}/drivers/soc/qcom/qmi_helpers".format(kernel_build_variant),
-            "//vendor/sony/pdx267:{}/drivers/remoteproc/rproc_qcom_common".format(kernel_build_variant),
-            "//vendor/sony/pdx267:{}/drivers/usb/gadget/function/usb_f_gsi".format(kernel_build_variant),
-            "//vendor/sony/pdx267:{}/drivers/soc/qcom/qcom_va_minidump".format(kernel_build_variant),
+            "//vendor/sony/sm8850:all_headers",
+            "//vendor/sony/sm8850:{}/drivers/soc/qcom/mdt_loader".format(kernel_build_variant),
+            "//vendor/sony/sm8850:{}/kernel/trace/qcom_ipc_logging".format(kernel_build_variant),
+            "//vendor/sony/sm8850:{}/drivers/firmware/qcom/qcom-scm".format(kernel_build_variant),
+            "//vendor/sony/sm8850:{}/drivers/iommu/qcom_iommu_util".format(kernel_build_variant),
+            "//vendor/sony/sm8850:{}/drivers/soc/qcom/smem".format(kernel_build_variant),
+            "//vendor/sony/sm8850:{}/drivers/soc/qcom/qcom_ramdump".format(kernel_build_variant),
+            "//vendor/sony/sm8850:{}/drivers/soc/qcom/qmi_helpers".format(kernel_build_variant),
+            "//vendor/sony/sm8850:{}/drivers/remoteproc/rproc_qcom_common".format(kernel_build_variant),
+            "//vendor/sony/sm8850:{}/drivers/usb/gadget/function/usb_f_gsi".format(kernel_build_variant),
+            "//vendor/sony/sm8850:{}/drivers/soc/qcom/qcom_va_minidump".format(kernel_build_variant),
         ],
         "//build/qcom_build_extensions:qtisocrepo_false": [
             "//msm-kernel:all_headers",
@@ -74,9 +74,9 @@ def define_modules(target, variant):
 
     ipanetm_deps += select({
         "//build/qcom_build_extensions:qtisocrepo_true": [
-            "//vendor/sony/pdx267:all_headers",
-            "//vendor/sony/pdx267:{}/drivers/soc/qcom/mdt_loader".format(kernel_build_variant),
-            "//vendor/sony/pdx267:{}/kernel/trace/qcom_ipc_logging".format(kernel_build_variant),
+            "//vendor/sony/sm8850:all_headers",
+            "//vendor/sony/sm8850:{}/drivers/soc/qcom/mdt_loader".format(kernel_build_variant),
+            "//vendor/sony/sm8850:{}/kernel/trace/qcom_ipc_logging".format(kernel_build_variant),
         ],
         "//build/qcom_build_extensions:qtisocrepo_false": [
             "//msm-kernel:all_headers",
@@ -95,7 +95,7 @@ def define_modules(target, variant):
         ]
         ipatestm_deps += select({
             "//build/qcom_build_extensions:qtisocrepo_true": [
-                "//vendor/sony/pdx267:all_headers",
+                "//vendor/sony/sm8850:all_headers",
             ],
             "//build/qcom_build_extensions:qtisocrepo_false": [
                 "//msm-kernel:all_headers",

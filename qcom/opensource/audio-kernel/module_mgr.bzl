@@ -57,21 +57,21 @@ def _define_target_modules(target, variant, registry, modules, product = None, c
     options = _combine_target_module_options(enabled_modules, config_options)
     headers = select({
         "//build/qcom_build_extensions:qtisocrepo_true": [
-            "//vendor/sony/pdx267:all_headers",
-            "//vendor/sony/pdx267:{}_{}/drivers/firmware/qcom/qcom-scm".format(target, variant),
-            "//vendor/sony/pdx267:{}_{}/drivers/pinctrl/qcom/pinctrl-msm".format(target, variant),
-            "//vendor/sony/pdx267:{}_{}/drivers/soc/qcom/pdr_interface".format(target, variant),
-            "//vendor/sony/pdx267:{}_{}/drivers/remoteproc/rproc_qcom_common".format(target, variant),
-            "//vendor/sony/pdx267:{}_{}/drivers/base/regmap/qti-regmap-debugfs".format(target, variant),
-            "//vendor/sony/pdx267:{}_{}/drivers/power/supply/qti_battery_charger".format(target, variant),
-            "//vendor/sony/pdx267:{}_{}/drivers/soc/qcom/wcd_usbss_i2c".format(target, variant),
-            "//vendor/sony/pdx267:{}_{}/kernel/trace/qcom_ipc_logging".format(target, variant),
-            "//vendor/sony/pdx267:{}_{}/drivers/soc/qcom/socinfo".format(target, variant),
+            "//vendor/sony/sm8850:all_headers",
+            "//vendor/sony/sm8850:{}_{}/drivers/firmware/qcom/qcom-scm".format(target, variant),
+            "//vendor/sony/sm8850:{}_{}/drivers/pinctrl/qcom/pinctrl-msm".format(target, variant),
+            "//vendor/sony/sm8850:{}_{}/drivers/soc/qcom/pdr_interface".format(target, variant),
+            "//vendor/sony/sm8850:{}_{}/drivers/remoteproc/rproc_qcom_common".format(target, variant),
+            "//vendor/sony/sm8850:{}_{}/drivers/base/regmap/qti-regmap-debugfs".format(target, variant),
+            "//vendor/sony/sm8850:{}_{}/drivers/power/supply/qti_battery_charger".format(target, variant),
+            "//vendor/sony/sm8850:{}_{}/drivers/soc/qcom/wcd_usbss_i2c".format(target, variant),
+            "//vendor/sony/sm8850:{}_{}/kernel/trace/qcom_ipc_logging".format(target, variant),
+            "//vendor/sony/sm8850:{}_{}/drivers/soc/qcom/socinfo".format(target, variant),
         ] + registry.hdrs,
         "//build/qcom_build_extensions:qtisocrepo_false": ["//msm-kernel:all_headers"] + registry.hdrs,
     })
     kernel_build = select({
-        "//build/qcom_build_extensions:qtisocrepo_true": "//vendor/sony/pdx267:{}_{}_base_kernel".format(target, variant),
+        "//build/qcom_build_extensions:qtisocrepo_true": "//vendor/sony/sm8850:{}_{}_base_kernel".format(target, variant),
         "//build/qcom_build_extensions:qtisocrepo_false": "//msm-kernel:{}_{}".format(target, variant),
     })
 

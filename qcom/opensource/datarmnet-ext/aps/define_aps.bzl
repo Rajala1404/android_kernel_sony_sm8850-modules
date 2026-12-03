@@ -6,12 +6,12 @@ def define_aps(target, variant):
     include_base = "../../../{}".format(native.package_name())
 
     deps_aps = select({
-	"//build/qcom_build_extensions:qtisocrepo_true": ["//vendor/sony/pdx267:all_headers"],
+	"//build/qcom_build_extensions:qtisocrepo_true": ["//vendor/sony/sm8850:all_headers"],
 	"//build/qcom_build_extensions:qtisocrepo_false": ["//msm-kernel:all_headers"],
     })
 
     kernel_build = select({
-	"//build/qcom_build_extensions:qtisocrepo_true": "//vendor/sony/pdx267:{}_base_kernel".format(kernel_build_variant),
+	"//build/qcom_build_extensions:qtisocrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(kernel_build_variant),
 	"//build/qcom_build_extensions:qtisocrepo_false": "//msm-kernel:{}".format(kernel_build_variant),
     })
 
@@ -27,8 +27,8 @@ def define_aps(target, variant):
         kernel_build = kernel_build,
         deps = deps_aps + [
 	    ":include_headers",
-            "//vendor/sony/pdx267-modules/qcom/opensource/datarmnet:{}_rmnet_core".format(kernel_build_variant),
-            "//vendor/sony/pdx267-modules/qcom/opensource/datarmnet:rmnet_core_headers",
+            "//vendor/sony/sm8850-modules/qcom/opensource/datarmnet:{}_rmnet_core".format(kernel_build_variant),
+            "//vendor/sony/sm8850-modules/qcom/opensource/datarmnet:rmnet_core_headers",
         ],
         copts = ["-Wno-misleading-indentation"],
         includes = ["include"],

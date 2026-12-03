@@ -56,17 +56,17 @@ def define_target_variant_modules(target, variant, modules, config_options = [])
     """
     kernel_build = "{}_{}".format(target, variant)
     kernel_build_label = select({
-        "//build/kernel/kleaf:socrepo_true": "//vendor/sony/pdx267:{}_base_kernel".format(kernel_build),
+        "//build/kernel/kleaf:socrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(kernel_build),
         "//build/kernel/kleaf:socrepo_false": "//msm-kernel:{}".format(kernel_build),
     })
     deps = select({
             "//build/kernel/kleaf:socrepo_true": [
-              "//vendor/sony/pdx267:all_headers",
-              "//vendor/sony/pdx267:{}/drivers/remoteproc/rproc_qcom_common".format(kernel_build),
-              "//vendor/sony/pdx267:{}/kernel/trace/qcom_ipc_logging".format(kernel_build),
-              "//vendor/sony/pdx267:{}/drivers/soc/qcom/qcom_aoss".format(kernel_build),
-              "//vendor/sony/pdx267:{}/drivers/slimbus/slimbus".format(kernel_build),
-              "//vendor/sony/pdx267:{}/drivers/pinctrl/qcom/pinctrl-msm".format(kernel_build),
+              "//vendor/sony/sm8850:all_headers",
+              "//vendor/sony/sm8850:{}/drivers/remoteproc/rproc_qcom_common".format(kernel_build),
+              "//vendor/sony/sm8850:{}/kernel/trace/qcom_ipc_logging".format(kernel_build),
+              "//vendor/sony/sm8850:{}/drivers/soc/qcom/qcom_aoss".format(kernel_build),
+              "//vendor/sony/sm8850:{}/drivers/slimbus/slimbus".format(kernel_build),
+              "//vendor/sony/sm8850:{}/drivers/pinctrl/qcom/pinctrl-msm".format(kernel_build),
             ],
             "//build/kernel/kleaf:socrepo_false": ["//msm-kernel:all_headers"],
     })

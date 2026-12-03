@@ -9,8 +9,8 @@ def define_modules(target, variant):
     #include_defconfig = ":{}_defconfig".format(variant)
     deps_core = select({
 	"//build/qcom_build_extensions:qtisocrepo_true": [
-		"//vendor/sony/pdx267:all_headers",
-		"//vendor/sony/pdx267:{}/drivers/soc/qcom/qmi_helpers".format(kernel_build_variant),
+		"//vendor/sony/sm8850:all_headers",
+		"//vendor/sony/sm8850:{}/drivers/soc/qcom/qmi_helpers".format(kernel_build_variant),
 	],
 	"//build/qcom_build_extensions:qtisocrepo_false": [
 		"//msm-kernel:all_headers",
@@ -19,9 +19,9 @@ def define_modules(target, variant):
 
     deps_ctl = select({
 	"//build/qcom_build_extensions:qtisocrepo_true": [
-		"//vendor/sony/pdx267:all_headers",
-		"//vendor/sony/pdx267:{}/drivers/soc/qcom/qmi_helpers".format(kernel_build_variant),
-		"//vendor/sony/pdx267:{}/kernel/trace/qcom_ipc_logging".format(kernel_build_variant),
+		"//vendor/sony/sm8850:all_headers",
+		"//vendor/sony/sm8850:{}/drivers/soc/qcom/qmi_helpers".format(kernel_build_variant),
+		"//vendor/sony/sm8850:{}/kernel/trace/qcom_ipc_logging".format(kernel_build_variant),
 	],
 	"//build/qcom_build_extensions:qtisocrepo_false": [
 		"//msm-kernel:all_headers",
@@ -29,7 +29,7 @@ def define_modules(target, variant):
     })
 
     kernel_build = select({
-	"//build/qcom_build_extensions:qtisocrepo_true": "//vendor/sony/pdx267:{}_base_kernel".format(kernel_build_variant),
+	"//build/qcom_build_extensions:qtisocrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(kernel_build_variant),
 	"//build/qcom_build_extensions:qtisocrepo_false": "//msm-kernel:{}".format(kernel_build_variant),
     })
 
@@ -71,8 +71,8 @@ def define_modules(target, variant):
         },
         kernel_build = kernel_build,
         deps = deps_ctl + [
-            "//vendor/sony/pdx267-modules/qcom/opensource/dataipa:{}_ipam".format(kernel_build_variant),
-            "//vendor/sony/pdx267-modules/qcom/opensource/dataipa:include_headers",
+            "//vendor/sony/sm8850-modules/qcom/opensource/dataipa:{}_ipam".format(kernel_build_variant),
+            "//vendor/sony/sm8850-modules/qcom/opensource/dataipa:include_headers",
         ],
     )
 
@@ -105,10 +105,10 @@ def define_modules(target, variant):
         deps = deps_core + [
             ":rmnet_core_headers",
             ":{}_rmnet_ctl".format(kernel_build_variant),
-            "//vendor/sony/pdx267-modules/qcom/opensource/dataipa:{}_ipam".format(kernel_build_variant),
-            "//vendor/sony/pdx267-modules/qcom/opensource/datarmnet-ext/mem:{}_rmnet_mem".format(kernel_build_variant),
-            "//vendor/sony/pdx267-modules/qcom/opensource/dataipa:include_headers",
-            "//vendor/sony/pdx267-modules/qcom/opensource/datarmnet-ext/mem:rmnet_mem_uapi_headers",
+            "//vendor/sony/sm8850-modules/qcom/opensource/dataipa:{}_ipam".format(kernel_build_variant),
+            "//vendor/sony/sm8850-modules/qcom/opensource/datarmnet-ext/mem:{}_rmnet_mem".format(kernel_build_variant),
+            "//vendor/sony/sm8850-modules/qcom/opensource/dataipa:include_headers",
+            "//vendor/sony/sm8850-modules/qcom/opensource/datarmnet-ext/mem:rmnet_mem_uapi_headers",
         ],
     )
 

@@ -124,7 +124,7 @@ endif
 
 LOCAL_PATH := $(call my-dir)
 
-VENDOR_OPENSOURCE_DIR ?= vendor/sony/pdx267-modules/qcom/opensource
+VENDOR_OPENSOURCE_DIR ?= vendor/sony/sm8850-modules/qcom/opensource
 VENDOR_COMMON_DIR ?= device/qcom/common
 
 DLKM_DIR := $(TOP)/$(VENDOR_COMMON_DIR)/dlkm

@@ -7,28 +7,28 @@ def define_modules(target, variant):
     deps = []
     deps = select({
         "//build/qcom_build_extensions:qtisocrepo_true": [
-            "//vendor/sony/pdx267:all_headers",
-            "//vendor/sony/pdx267:{}/drivers/pinctrl/qcom/pinctrl-msm".format(tv),
-            "//vendor/sony/pdx267:{}/kernel/trace/qcom_ipc_logging".format(tv),
+            "//vendor/sony/sm8850:all_headers",
+            "//vendor/sony/sm8850:{}/drivers/pinctrl/qcom/pinctrl-msm".format(tv),
+            "//vendor/sony/sm8850:{}/kernel/trace/qcom_ipc_logging".format(tv),
         ],
         "//build/qcom_build_extensions:qtisocrepo_false": [
             "//msm-kernel:all_headers",
         ],
     })
     kernel_build = select({
-        "//build/qcom_build_extensions:qtisocrepo_true": "//vendor/sony/pdx267:{}_base_kernel".format(tv),
+        "//build/qcom_build_extensions:qtisocrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(tv),
         "//build/qcom_build_extensions:qtisocrepo_false": "//msm-kernel:{}".format(tv),
     })
     if target == "sun":
         deps += select({
-            "//build/qcom_build_extensions:qtisocrepo_true": ["//vendor/sony/pdx267:{}/drivers/misc/qseecom_proxy".format(tv)],
+            "//build/qcom_build_extensions:qtisocrepo_true": ["//vendor/sony/sm8850:{}/drivers/misc/qseecom_proxy".format(tv)],
             "//build/qcom_build_extensions:qtisocrepo_false": [],
         })
     if target == "sun":
         copts.append("-DNFC_SECURE_PERIPHERAL_ENABLED")
         deps += [
-            "//vendor/sony/pdx267-modules/qcom/opensource/securemsm-kernel:smcinvoke_kernel_headers",
-            "//vendor/sony/pdx267-modules/qcom/opensource/securemsm-kernel:{}_smcinvoke_dlkm".format(tv),
+            "//vendor/sony/sm8850-modules/qcom/opensource/securemsm-kernel:smcinvoke_kernel_headers",
+            "//vendor/sony/sm8850-modules/qcom/opensource/securemsm-kernel:{}_smcinvoke_dlkm".format(tv),
         ]
 
     if target == "parrot":
@@ -37,8 +37,8 @@ def define_modules(target, variant):
     if target == "canoe":
         copts.append("-DNFC_SECURE_PERIPHERAL_ENABLED")
         deps += [
-            "//vendor/sony/pdx267-modules/qcom/opensource/securemsm-kernel:smcinvoke_kernel_headers",
-            "//vendor/sony/pdx267-modules/qcom/opensource/securemsm-kernel:{}_smcinvoke_dlkm".format(tv),
+            "//vendor/sony/sm8850-modules/qcom/opensource/securemsm-kernel:smcinvoke_kernel_headers",
+            "//vendor/sony/sm8850-modules/qcom/opensource/securemsm-kernel:{}_smcinvoke_dlkm".format(tv),
         ]
 
     if target == "chora":

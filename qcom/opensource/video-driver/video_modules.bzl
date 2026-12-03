@@ -95,11 +95,11 @@ module_entry(
         ],
     },
     deps = [
-            "//vendor/sony/pdx267-modules/qcom/opensource/mm-drivers:mm_drivers_headers",
-            "//vendor/sony/pdx267-modules/qcom/opensource/synx-kernel:synx_headers",
-            "//vendor/sony/pdx267-modules/qcom/opensource/synx-kernel:%b_modules",
-            "//vendor/sony/pdx267-modules/qcom/opensource/mm-drivers/hw_fence:%b_msm_hw_fence",
-            "//vendor/sony/pdx267-modules/qcom/opensource/mmrm-driver:%b_mmrm_driver",
+            "//vendor/sony/sm8850-modules/qcom/opensource/mm-drivers:mm_drivers_headers",
+            "//vendor/sony/sm8850-modules/qcom/opensource/synx-kernel:synx_headers",
+            "//vendor/sony/sm8850-modules/qcom/opensource/synx-kernel:%b_modules",
+            "//vendor/sony/sm8850-modules/qcom/opensource/mm-drivers/hw_fence:%b_msm_hw_fence",
+            "//vendor/sony/sm8850-modules/qcom/opensource/mmrm-driver:%b_mmrm_driver",
         ],
 )
 
@@ -190,10 +190,10 @@ module_entry(
         ],
     },
     deps = [
-            "//vendor/sony/pdx267-modules/qcom/opensource/mm-drivers:mm_drivers_headers",
-            "//vendor/sony/pdx267-modules/qcom/opensource/synx-kernel:synx_headers",
-            "//vendor/sony/pdx267-modules/qcom/opensource/synx-kernel:%b_modules",
-            "//vendor/sony/pdx267-modules/qcom/opensource/mm-drivers/hw_fence:%b_msm_hw_fence",
-            "//vendor/sony/pdx267-modules/qcom/opensource/mmrm-driver:%b_mmrm_driver",
+            "//vendor/sony/sm8850-modules/qcom/opensource/mm-drivers:mm_drivers_headers",
+            "//vendor/sony/sm8850-modules/qcom/opensource/synx-kernel:synx_headers",
+            "//vendor/sony/sm8850-modules/qcom/opensource/synx-kernel:%b_modules",
+            "//vendor/sony/sm8850-modules/qcom/opensource/mm-drivers/hw_fence:%b_msm_hw_fence",
+            "//vendor/sony/sm8850-modules/qcom/opensource/mmrm-driver:%b_mmrm_driver",
         ],
 )
