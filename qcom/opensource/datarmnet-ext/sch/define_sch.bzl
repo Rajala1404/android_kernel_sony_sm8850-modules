@@ -19,6 +19,7 @@ def define_sch(target, variant):
         deps = deps_sch,
         copts = ["-Wno-misleading-indentation"],
         kernel_build = kernel_build,
+        visibility = ["//vendor/sony/sm8850:__pkg__"],
     )
 
     pkg_files(

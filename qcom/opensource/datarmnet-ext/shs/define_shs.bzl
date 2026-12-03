@@ -44,6 +44,7 @@ def define_shs(target, variant):
 		"//vendor/sony/sm8850-modules/qcom/opensource/datarmnet:rmnet_core_headers",
         ],
         copts = ["-Wno-misleading-indentation"],
+        visibility = ["//vendor/sony/sm8850:__pkg__"],
     )
 
     pkg_files(

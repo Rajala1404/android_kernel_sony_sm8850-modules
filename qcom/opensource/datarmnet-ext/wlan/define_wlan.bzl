@@ -27,6 +27,7 @@ def define_wlan(target, variant):
             "//vendor/sony/sm8850-modules/qcom/opensource/datarmnet:rmnet_core_headers",
         ],
         copts = ["-Wno-misleading-indentation"],
+        visibility = ["//vendor/sony/sm8850:__pkg__"],
     )
     pkg_files(
         name = "{}_datarment-ext_dist".format(kernel_build_variant) + "_files",

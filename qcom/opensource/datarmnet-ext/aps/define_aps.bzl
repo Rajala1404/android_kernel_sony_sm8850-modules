@@ -27,6 +27,7 @@ def define_aps(target, variant):
         ],
         copts = ["-Wno-misleading-indentation"],
         includes = ["include"],
+        visibility = ["//vendor/sony/sm8850:__pkg__"],
     )
 
     pkg_files(
