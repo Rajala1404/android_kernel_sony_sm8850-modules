@@ -3,14 +3,8 @@ load("//build/kernel/kleaf:kernel.bzl", "ddk_module")
 def define_wlan(target, variant):
     kernel_build_variant = "{}_{}".format(target, variant)
     include_base = "../../../{}".format(native.package_name())
-    deps = select({
-        "//build/qcom_build_extensions:qtisocrepo_true": ["//vendor/sony/sm8850:all_headers"],
-        "//build/qcom_build_extensions:qtisocrepo_false": ["//msm-kernel:all_headers"],
-    })
-    kernel_build = select({
-        "//build/qcom_build_extensions:qtisocrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(kernel_build_variant),
-        "//build/qcom_build_extensions:qtisocrepo_false": "//msm-kernel:{}".format(kernel_build_variant),
-    })
+    deps = ["//vendor/sony/sm8850:all_headers"]
+    kernel_build = "//vendor/sony/sm8850:{}_base_kernel".format(kernel_build_variant)
     ddk_module(
         name = "{}_wlan".format(kernel_build_variant),
         out = "rmnet_wlan.ko",

@@ -125,21 +125,13 @@ def define_target_variant_module(target, variant):
     rule_name = "{}_msm_kgsl".format(tv)
 
     if target in [ "neo-la" ]:
-        kernel_build = select({
-            "//build/kernel/kleaf:microxr_kernel_build_true": "//:target_kernel_build",
-            "//build/kernel/kleaf:socrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(tv),
-            "//conditions:default": "//msm-kernel:{}".format(tv),
-        })
+        kernel_build = "//vendor/sony/sm8850:{}_base_kernel".format(tv)
     else:
-        kernel_build = select({
-            "//build/kernel/kleaf:socrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(tv),
-            "//build/kernel/kleaf:socrepo_false": "//msm-kernel:{}".format(tv),
-        })
+        kernel_build = "//vendor/sony/sm8850:{}_base_kernel".format(tv)
 
     ext_deps = external_deps(target, variant)
 
-    ddk_deps = select({
-                "//build/kernel/kleaf:socrepo_true": [
+    ddk_deps = [
                   "//vendor/sony/sm8850:all_headers",
                   "//vendor/sony/sm8850:{}/drivers/clk/qcom/clk-qcom".format(tv),
                   "//vendor/sony/sm8850:{}/drivers/devfreq/governor_msm_adreno_tz".format(tv),
@@ -160,9 +152,7 @@ def define_target_variant_module(target, variant):
                   "//vendor/sony/sm8850:{}/drivers/soc/qcom/socinfo".format(tv),
                   "//vendor/sony/sm8850:{}/kernel/msm_sysstats".format(tv),
                   "//vendor/sony/sm8850-modules/qcom/opensource/securemsm-kernel:{}_smcinvoke_dlkm".format(tv),
-                ],
-                "//build/kernel/kleaf:socrepo_false": [ "//msm-kernel:all_headers" ],
-        })
+                ]
 
     ddk_module(
         name = rule_name,

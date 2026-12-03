@@ -11,15 +11,9 @@ load(
 def define_modules(target, variant):
     kernel_build_variant = "{}_{}".format(target, variant)
 
-    deps = select({
-        "//build/kernel/kleaf:socrepo_true": ["//vendor/sony/sm8850:all_headers"],
-        "//build/kernel/kleaf:socrepo_false": ["//msm-kernel:all_headers"],
-    })
+    deps = ["//vendor/sony/sm8850:all_headers"]
 
-    kernel_build = select({
-        "//build/kernel/kleaf:socrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(kernel_build_variant),
-        "//build/kernel/kleaf:socrepo_false": "//msm-kernel:{}".format(kernel_build_variant),
-    })
+    kernel_build = "//vendor/sony/sm8850:{}_base_kernel".format(kernel_build_variant)
 
     ddk_module(
         name = "{}_tznl_bypass".format(kernel_build_variant),

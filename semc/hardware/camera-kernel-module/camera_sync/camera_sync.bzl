@@ -4,18 +4,10 @@ load("//build/bazel_common_rules/dist:dist.bzl", "copy_to_dist_dir")
 def define_camera_sync_module(target, variant):
     tv = "{}_{}".format(target, variant)
 
-    base_deps = select({
-        "//build/kernel/kleaf:socrepo_true": [
+    base_deps = [
             "//vendor/sony/sm8850:all_headers",
-        ],
-        "//build/kernel/kleaf:socrepo_false": [
-            "//msm-kernel:all_headers",
-        ],
-    })
-    kernel_build = select({
-        "//build/kernel/kleaf:socrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(tv),
-        "//build/kernel/kleaf:socrepo_false": "//msm-kernel:{}".format(tv),
-    })
+        ]
+    kernel_build = "//vendor/sony/sm8850:{}_base_kernel".format(tv)
     ddk_module(
         name = "{}_camera_sync".format(tv),
         out = "camera_sync.ko",

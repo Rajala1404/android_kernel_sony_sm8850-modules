@@ -6,24 +6,15 @@ def define_sony_camera(target, variant):
     base_deps = []
     deps = []
 
-    base_deps = select({
-        "//build/kernel/kleaf:socrepo_true": [
+    base_deps = [
             ":sony_camera_headers",
             "//vendor/sony/sm8850:all_headers",
-        ],
-        "//build/kernel/kleaf:socrepo_false": [
-            ":sony_camera_headers",
-            "//msm-kernel:all_headers",
-        ],
-    })
+        ]
     deps.extend([
         "//vendor/sony/sm8850-modules/qcom/opensource/camera-kernel:camera_headers",
         "//vendor/sony/sm8850-modules/qcom/opensource/camera-kernel:{}_camera".format(tv),
     ])
-    kernel_build = select({
-        "//build/kernel/kleaf:socrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(tv),
-        "//build/kernel/kleaf:socrepo_false": "//msm-kernel:{}".format(tv),
-    })
+    kernel_build = "//vendor/sony/sm8850:{}_base_kernel".format(tv)
     ddk_module(
         name = "{}_sony_camera".format(tv),
         out = "sony_camera.ko",

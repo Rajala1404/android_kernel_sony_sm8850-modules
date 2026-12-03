@@ -59,8 +59,7 @@ def define_target_variant_modules(target, variant, registry, modules, config_opt
     kernel_build = "{}_{}".format(target, variant)
 
     deps = []
-    all_module_deps = select({
-        "//build/qcom_build_extensions:qtisocrepo_true": [
+    all_module_deps = [
             "//vendor/sony/sm8850:all_headers",
             "//vendor/sony/sm8850:{}/drivers/firmware/qcom/qcom-scm".format(kernel_build),
             "//vendor/sony/sm8850:{}/drivers/clk/qcom/clk-qcom".format(kernel_build),
@@ -71,15 +70,8 @@ def define_target_variant_modules(target, variant, registry, modules, config_opt
             "//vendor/sony/sm8850:{}/drivers/soc/qcom/minidump".format(kernel_build),
             "//vendor/sony/sm8850:{}/drivers/soc/qcom/socinfo".format(kernel_build),
             "//vendor/sony/sm8850:{}/drivers/iommu/msm_dma_iommu_mapping".format(kernel_build),
-        ],
-        "//build/qcom_build_extensions:qtisocrepo_false": [
-            "//msm-kernel:all_headers",
-        ],
-    })
-    kernel_build_label = select({
-        "//build/qcom_build_extensions:qtisocrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(kernel_build),
-        "//build/qcom_build_extensions:qtisocrepo_false": "//msm-kernel:{}".format(kernel_build),
-    })
+        ]
+    kernel_build_label = "//vendor/sony/sm8850:{}_base_kernel".format(kernel_build)
 
     modules = [registry.get(module_name) for module_name in modules]
     options = _get_kernel_build_options(modules, config_options)
@@ -128,8 +120,7 @@ def define_lunch_target_variant_modules(target, variant, registry, modules, lunc
     kernel_build = "{}_{}".format(target, variant)
 
     deps = []
-    all_module_deps = select({
-        "//build/qcom_build_extensions:qtisocrepo_true": [
+    all_module_deps = [
             "//vendor/sony/sm8850:all_headers",
             "//vendor/sony/sm8850:{}/drivers/firmware/qcom/qcom-scm".format(kernel_build),
             "//vendor/sony/sm8850:{}/drivers/clk/qcom/clk-qcom".format(kernel_build),
@@ -140,15 +131,8 @@ def define_lunch_target_variant_modules(target, variant, registry, modules, lunc
             "//vendor/sony/sm8850:{}/drivers/soc/qcom/minidump".format(kernel_build),
             "//vendor/sony/sm8850:{}/drivers/soc/qcom/socinfo".format(kernel_build),
             "//vendor/sony/sm8850:{}/drivers/iommu/msm_dma_iommu_mapping".format(kernel_build),
-        ],
-        "//build/qcom_build_extensions:qtisocrepo_false": [
-            "//msm-kernel:all_headers",
-        ],
-    })
-    kernel_build_label = select({
-        "//build/qcom_build_extensions:qtisocrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(kernel_build),
-        "//build/qcom_build_extensions:qtisocrepo_false": "//msm-kernel:{}".format(kernel_build),
-    })
+        ]
+    kernel_build_label = "//vendor/sony/sm8850:{}_base_kernel".format(kernel_build)
 
     if lunch_target != None:
         kernel_build = "{}_{}_{}".format(target, variant, lunch_target)

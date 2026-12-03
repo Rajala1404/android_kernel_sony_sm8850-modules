@@ -5,15 +5,9 @@ def define_offload(target, variant):
     kernel_build_variant = "{}_{}".format(target, variant)
     include_base = "../../../{}".format(native.package_name())
 
-    deps_offload = select({
-	"//build/qcom_build_extensions:qtisocrepo_true": ["//vendor/sony/sm8850:all_headers"],
-	"//build/qcom_build_extensions:qtisocrepo_false": ["//msm-kernel:all_headers"],
-    })
+    deps_offload = ["//vendor/sony/sm8850:all_headers"]
 
-    kernel_build = select({
-	"//build/qcom_build_extensions:qtisocrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(kernel_build_variant),
-	"//build/qcom_build_extensions:qtisocrepo_false": "//msm-kernel:{}".format(kernel_build_variant),
-    })
+    kernel_build = "//vendor/sony/sm8850:{}_base_kernel".format(kernel_build_variant)
 
     ddk_module(
         name = "{}_offload".format(kernel_build_variant),

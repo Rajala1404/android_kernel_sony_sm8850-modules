@@ -5,25 +5,14 @@ def define_modules(target, variant):
     tv = "{}_{}".format(target, variant)
     copts = []
     deps = []
-    deps = select({
-        "//build/qcom_build_extensions:qtisocrepo_true": [
+    deps = [
             "//vendor/sony/sm8850:all_headers",
             "//vendor/sony/sm8850:{}/drivers/pinctrl/qcom/pinctrl-msm".format(tv),
             "//vendor/sony/sm8850:{}/kernel/trace/qcom_ipc_logging".format(tv),
-        ],
-        "//build/qcom_build_extensions:qtisocrepo_false": [
-            "//msm-kernel:all_headers",
-        ],
-    })
-    kernel_build = select({
-        "//build/qcom_build_extensions:qtisocrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(tv),
-        "//build/qcom_build_extensions:qtisocrepo_false": "//msm-kernel:{}".format(tv),
-    })
+        ]
+    kernel_build = "//vendor/sony/sm8850:{}_base_kernel".format(tv)
     if target == "sun":
-        deps += select({
-            "//build/qcom_build_extensions:qtisocrepo_true": ["//vendor/sony/sm8850:{}/drivers/misc/qseecom_proxy".format(tv)],
-            "//build/qcom_build_extensions:qtisocrepo_false": [],
-        })
+        deps += ["//vendor/sony/sm8850:{}/drivers/misc/qseecom_proxy".format(tv)]
     if target == "sun":
         copts.append("-DNFC_SECURE_PERIPHERAL_ENABLED")
         deps += [

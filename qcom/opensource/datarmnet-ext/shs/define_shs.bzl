@@ -5,18 +5,12 @@ def define_shs(target, variant):
     kernel_build_variant = "{}_{}".format(target, variant)
     include_base = "../../../{}".format(native.package_name())
 
-    deps_shs = select({
-	"//build/qcom_build_extensions:qtisocrepo_true": [
+    deps_shs = [
 		"//vendor/sony/sm8850:all_headers",
 		"//vendor/sony/sm8850:{}/kernel/sched/walt/sched-walt".format(kernel_build_variant),
-	],
-	"//build/qcom_build_extensions:qtisocrepo_false": ["//msm-kernel:all_headers"],
-    })
+	]
 
-    kernel_build = select({
-	"//build/qcom_build_extensions:qtisocrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(kernel_build_variant),
-	"//build/qcom_build_extensions:qtisocrepo_false": "//msm-kernel:{}".format(kernel_build_variant),
-    })
+    kernel_build = "//vendor/sony/sm8850:{}_base_kernel".format(kernel_build_variant)
 
 
     ddk_module(

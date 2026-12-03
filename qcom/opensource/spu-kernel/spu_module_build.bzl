@@ -57,23 +57,14 @@ def spu_driver_module_entry(hdrs = []):
 def define_target_variant_modules(target, variant, registry, modules, config_options = []):
     kernel_build = "{}_{}".format(target, variant)
 
-    headers = select({
-        "//build/qcom_build_extensions:qtisocrepo_true": ["//vendor/sony/sm8850:all_headers"],
-        "//build/qcom_build_extensions:qtisocrepo_false": ["//msm-kernel:all_headers"],
-    })
-    kernel_build_label = select({
-        "//build/qcom_build_extensions:qtisocrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(kernel_build),
-        "//build/qcom_build_extensions:qtisocrepo_false": "//msm-kernel:{}".format(kernel_build),
-    })
+    headers = ["//vendor/sony/sm8850:all_headers"]
+    kernel_build_label = "//vendor/sony/sm8850:{}_base_kernel".format(kernel_build)
 
-    deps = select({
-        "//build/qcom_build_extensions:qtisocrepo_true": [
+    deps = [
             "//vendor/sony/sm8850:{}/kernel/trace/qcom_ipc_logging".format(kernel_build),
             "//vendor/sony/sm8850:{}/drivers/remoteproc/rproc_qcom_common".format(kernel_build),
             "//vendor/sony/sm8850:{}/drivers/remoteproc/qcom_spss".format(kernel_build),
-        ],
-        "//build/qcom_build_extensions:qtisocrepo_false": ["//msm-kernel:all_headers"],
-    })
+        ]
 
     modules = [registry.get(module_name) for module_name in modules]
     options = _get_kernel_build_options(modules, config_options)

@@ -69,8 +69,7 @@ def define_target_variant_modules(target, variant, modules, extra_options = [], 
     modules = [securemsm_modules[module_name] for module_name in modules]
     tv = "{}_{}".format(target, variant)
 
-    deps = select({
-        "//build/kernel/kleaf:socrepo_true": [
+    deps = [
             "//vendor/sony/sm8850:all_headers",
             "//vendor/sony/sm8850:{}/drivers/soc/qcom/mem_buf/mem_buf".format(kernel_build_variant),
             "//vendor/sony/sm8850:{}/drivers/soc/qcom/mem_buf/mem_buf_dev".format(kernel_build_variant),
@@ -79,36 +78,22 @@ def define_target_variant_modules(target, variant, modules, extra_options = [], 
             "//vendor/sony/sm8850:{}/drivers/iommu/qcom_iommu_util".format(kernel_build_variant),
             "//vendor/sony/sm8850:{}/drivers/virt/gunyah/gh_msgq".format(kernel_build_variant),
             "//vendor/sony/sm8850:{}/drivers/dma-buf/heaps/qcom_dma_heaps".format(kernel_build_variant),
-        ],
-        "//build/kernel/kleaf:socrepo_false": ["//msm-kernel:all_headers"],
-    })
-    kernel_build = select({
-        "//build/kernel/kleaf:socrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(tv),
-        "//build/kernel/kleaf:socrepo_false": "//msm-kernel:{}".format(tv),
-    })
+        ]
+    kernel_build = "//vendor/sony/sm8850:{}_base_kernel".format(tv)
     if not vm_target or target == "alor-le":
-        deps += select({
-            "//build/kernel/kleaf:socrepo_true": [
+        deps += [
                 "//vendor/sony/sm8850:{}/drivers/soc/qcom/sps/sps_drv".format(kernel_build_variant),
-            ],
-            "//build/kernel/kleaf:socrepo_false": [],
-        })
+            ]
     qseecom_proxy_targets = ["sun", "canoe", "vienna", "qcs610", "monaco", "alor-le"]
     if target in qseecom_proxy_targets:
-        deps += select({
-            "//build/kernel/kleaf:socrepo_true": [
+        deps += [
                 "//vendor/sony/sm8850:{}/drivers/misc/qseecom_proxy".format(kernel_build_variant),
-            ],
-            "//build/kernel/kleaf:socrepo_false": [],
-        })
+            ]
 
     if target == "autogvm":
-        deps += select({
-            "//build/kernel/kleaf:socrepo_true": [
+        deps += [
                 "//vendor/sony/sm8850:{}/drivers/soc/qcom/hab/msm_hab".format(kernel_build_variant),
-            ],
-            "//build/kernel/kleaf:socrepo_false": [],
-        })
+            ]
 
     target_local_defines = ["SMCINVOKE_TRACE_INCLUDE_PATH=../../../{}/smcinvoke/compat".format(native.package_name())]
 

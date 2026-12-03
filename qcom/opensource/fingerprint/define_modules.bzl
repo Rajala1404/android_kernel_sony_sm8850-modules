@@ -10,14 +10,8 @@ def define_modules(target, variant):
     tv = "{}_{}".format(target, variant)
     rule_base = "{}_qbt_handler".format(tv)
 
-    ddk_deps = select({
-        "//build/kernel/kleaf:socrepo_true": ["//vendor/sony/sm8850:all_headers"],
-        "//build/kernel/kleaf:socrepo_false": ["//msm-kernel:all_headers"],
-    })
-    base_kernel = select({
-        "//build/kernel/kleaf:socrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(tv),
-        "//build/kernel/kleaf:socrepo_false": "//msm-kernel:{}".format(tv),
-    })
+    ddk_deps = ["//vendor/sony/sm8850:all_headers"]
+    base_kernel = "//vendor/sony/sm8850:{}_base_kernel".format(tv)
 
     ddk_module(
         name = rule_base,

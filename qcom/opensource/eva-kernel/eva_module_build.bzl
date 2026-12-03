@@ -81,18 +81,14 @@ def define_target_variant_modules(target, variant, registry, modules, config_opt
 
     kernel_build = "{}_{}".format(target, variant)
 
-    kernel_build_label = select({
-        "//build/kernel/kleaf:socrepo_true": "//vendor/sony/sm8850:{}_{}_base_kernel".format(target, variant),
-        "//build/kernel/kleaf:socrepo_false": "//msm-kernel:{}_{}".format(target, variant),
-    })
+    kernel_build_label = "//vendor/sony/sm8850:{}_{}_base_kernel".format(target, variant)
 
     modules = [registry.get(module_name) for module_name in modules]
     options = _get_kernel_build_options(modules, config_options)
     build_print = lambda message: print("{}: {}".format(kernel_build, message))
     formatter = lambda s: s.replace("%b", kernel_build).replace("%t", target)
 
-    headers = select({
-         "//build/kernel/kleaf:socrepo_true": [
+    headers = [
             "//vendor/sony/sm8850:all_headers",
             "//vendor/sony/sm8850:{}_{}/drivers/firmware/qcom/qcom-scm".format(target, variant),
             "//vendor/sony/sm8850:{}_{}/drivers/soc/qcom/mdt_loader".format(target, variant),
@@ -100,9 +96,7 @@ def define_target_variant_modules(target, variant, registry, modules, config_opt
             "//vendor/sony/sm8850:{}_{}/drivers/soc/qcom/mem_buf/mem_buf_dev".format(target, variant),
             "//vendor/sony/sm8850:{}_{}/drivers/virt/gunyah/gh_rm_drv".format(target, variant),
             "//vendor/sony/sm8850:{}_{}/drivers/virt/gunyah/gh_msgq".format(target, variant),
-            ],
-         "//build/kernel/kleaf:socrepo_false":["//msm-kernel:all_headers"],
-    })
+            ]
 
     all_module_rules = []
 

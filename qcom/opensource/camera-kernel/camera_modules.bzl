@@ -7,8 +7,7 @@ def _define_module(target, variant):
     tv = "{}_{}".format(target, variant)
     base_deps = []
     deps = []
-    base_deps = select({
-        "//build/kernel/kleaf:socrepo_true": [
+    base_deps = [
             ":camera_headers",
             ":camera_banner",
             "//vendor/sony/sm8850:all_headers",
@@ -24,18 +23,9 @@ def _define_module(target, variant):
             "//vendor/sony/sm8850:{}/drivers/leds/flash/leds-qcom-flash".format(tv),
             "//vendor/sony/sm8850:{}/drivers/soc/qcom/qcom_va_minidump".format(tv),
             "//vendor/sony/sm8850:{}/drivers/leds/leds-qti-flash".format(tv),
-        ],
-        "//build/kernel/kleaf:socrepo_false": [
-            ":camera_headers",
-            ":camera_banner",
-            "//msm-kernel:all_headers",
-        ],
-    })
+        ]
 
-    kernel_build = select({
-        "//build/kernel/kleaf:socrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(tv),
-        "//build/kernel/kleaf:socrepo_false": "//msm-kernel:{}".format(tv),
-    })
+    kernel_build = "//vendor/sony/sm8850:{}_base_kernel".format(tv)
 
     # Generate the defconfig file dynamically
     native.genrule(

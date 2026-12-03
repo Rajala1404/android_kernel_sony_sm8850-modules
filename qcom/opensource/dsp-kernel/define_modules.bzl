@@ -13,20 +13,14 @@ load(
 def define_modules(target, variant):
     kernel_build_variant = "{}_{}".format(target, variant)
 
-    kernel_build = select({
-        "//build/qcom_build_extensions:qtisocrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(kernel_build_variant),
-        "//build/qcom_build_extensions:qtisocrepo_false": "//msm-kernel:{}".format(kernel_build_variant),
-    })
-    ddk_deps = select({
-        "//build/qcom_build_extensions:qtisocrepo_true":[
+    kernel_build = "//vendor/sony/sm8850:{}_base_kernel".format(kernel_build_variant)
+    ddk_deps = [
             "//vendor/sony/sm8850:all_headers",
             "//vendor/sony/sm8850:{}/drivers/firmware/qcom/qcom-scm".format(kernel_build_variant),
             "//vendor/sony/sm8850:{}/drivers/soc/qcom/mem_buf/mem_buf_dev".format(kernel_build_variant),
             "//vendor/sony/sm8850:{}/drivers/soc/qcom/pdr_interface".format(kernel_build_variant),
             "//vendor/sony/sm8850:{}/drivers/rpmsg/qcom_glink".format(kernel_build_variant),
-        ],
-        "//build/qcom_build_extensions:qtisocrepo_false": ["//msm-kernel:all_headers"],
-    })
+        ]
 
     # Path to dsp folder from vendor/sony/sm8850/include/trace directory
     trace_include_path = "../../../{}/dsp".format(native.package_name())
@@ -69,20 +63,14 @@ def define_modules(target, variant):
 def define_vm_modules(target, variant):
     kernel_build_variant = "{}_{}".format(target, variant)
 
-    kernel_build = select({
-        "//build/qcom_build_extensions:qtisocrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(kernel_build_variant),
-        "//build/qcom_build_extensions:qtisocrepo_false": "//msm-kernel:{}".format(kernel_build_variant),
-    })
+    kernel_build = "//vendor/sony/sm8850:{}_base_kernel".format(kernel_build_variant)
 
-    deps = select({
-        "//build/qcom_build_extensions:qtisocrepo_true": [
+    deps = [
             "//vendor/sony/sm8850:all_headers",
             "//vendor/sony/sm8850:{}/drivers/firmware/qcom/qcom-scm".format(kernel_build_variant),
             "//vendor/sony/sm8850:{}/drivers/soc/qcom/mem_buf/mem_buf_dev".format(kernel_build_variant),
             "//vendor/sony/sm8850:{}/drivers/dma-buf/heaps/qcom_dma_heaps".format(kernel_build_variant),
-            ] ,
-        "//build/qcom_build_extensions:qtisocrepo_false": ["//msm-kernel:all_headers"],
-    })
+            ]
 
     # Path to dsp folder from vendor/sony/sm8850/include/trace directory
     trace_include_path = "../../../{}/dsp".format(native.package_name())

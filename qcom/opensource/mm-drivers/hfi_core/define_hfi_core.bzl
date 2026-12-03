@@ -5,22 +5,14 @@ load("//vendor/sony/sm8850-modules/qcom/opensource/mm-drivers:target_variants.bz
 def _define_module(target, variant):
     tv = "{}_{}".format(target, variant)
 
-    deps = select({
-        "//build/kernel/kleaf:socrepo_true": [
+    deps = [
             "//vendor/sony/sm8850:all_headers",
             "//vendor/sony/sm8850:{}/drivers/firmware/qcom/qcom-scm".format(tv),
             "//vendor/sony/sm8850:{}/drivers/soc/qcom/mdt_loader".format(tv),
             "//vendor/sony/sm8850:{}/drivers/soc/qcom/smem".format(tv),
-        ],
-        "//build/kernel/kleaf:socrepo_false": [
-            "//msm-kernel:all_headers",
-        ],
-    })
+        ]
 
-    kernel_build = select({
-        "//build/kernel/kleaf:socrepo_true": "//vendor/sony/sm8850:{}_base_kernel".format(tv),
-        "//build/kernel/kleaf:socrepo_false": "//msm-kernel:{}".format(tv),
-    })
+    kernel_build = "//vendor/sony/sm8850:{}_base_kernel".format(tv)
 
     if target in ["seraph"]:
         target_config = "seraph_defconfig"

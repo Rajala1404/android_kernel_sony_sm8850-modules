@@ -55,8 +55,7 @@ def _define_target_modules(target, variant, registry, modules, product = None, c
     rule_prefix = "{}_{}_{}".format(target, variant, product) if product else "{}_{}".format(target, variant)
     enabled_modules = _get_enabled_module_objs(registry, modules)
     options = _combine_target_module_options(enabled_modules, config_options)
-    headers = select({
-        "//build/qcom_build_extensions:qtisocrepo_true": [
+    headers = [
             "//vendor/sony/sm8850:all_headers",
             "//vendor/sony/sm8850:{}_{}/drivers/firmware/qcom/qcom-scm".format(target, variant),
             "//vendor/sony/sm8850:{}_{}/drivers/pinctrl/qcom/pinctrl-msm".format(target, variant),
@@ -67,13 +66,8 @@ def _define_target_modules(target, variant, registry, modules, product = None, c
             "//vendor/sony/sm8850:{}_{}/drivers/soc/qcom/wcd_usbss_i2c".format(target, variant),
             "//vendor/sony/sm8850:{}_{}/kernel/trace/qcom_ipc_logging".format(target, variant),
             "//vendor/sony/sm8850:{}_{}/drivers/soc/qcom/socinfo".format(target, variant),
-        ] + registry.hdrs,
-        "//build/qcom_build_extensions:qtisocrepo_false": ["//msm-kernel:all_headers"] + registry.hdrs,
-    })
-    kernel_build = select({
-        "//build/qcom_build_extensions:qtisocrepo_true": "//vendor/sony/sm8850:{}_{}_base_kernel".format(target, variant),
-        "//build/qcom_build_extensions:qtisocrepo_false": "//msm-kernel:{}_{}".format(target, variant),
-    })
+        ] + registry.hdrs
+    kernel_build = "//vendor/sony/sm8850:{}_{}_base_kernel".format(target, variant)
 
     submodule_rules = []
     for module in enabled_modules:
