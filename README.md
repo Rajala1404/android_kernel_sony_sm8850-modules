@@ -1,55 +1,55 @@
-# Sony pdx267 — kernel modules
+# Sony SM8850 kernel modules (pdx267)
 
-Внешние модули для GKI 6.12.69 и Sony XQ-GE54 / SM8850.
-Путь в kernel workspace: **`vendor/sony/sm8850-modules`**.
+External kernel modules for the Sony Xperia 1 VIII (pdx267, SM8850
+"canoe"), built with Kleaf/DDK against the platform in `vendor/sony/sm8850`.
 
-## Исходники
+| | |
+| --- | --- |
+| Source | Sony's 73.1.A.2.74 source archive, as published in [exstrim401/android_kernel_sony_pdx267-modules](https://github.com/exstrim401/android_kernel_sony_pdx267-modules). WLAN and `wonder` come from public sources that exstrim401 adapted to this release |
+| Workspace path | `kernel/platform/kernel-6.12/vendor/sony/sm8850-modules` |
 
-- `qcom/` — Qualcomm techpacks, WLAN platform и qcacld.
-- `nxp/` — NFC.
-- `semc/` — Sony drivers.
-- `google/` — Wonder и common modules.
+## Contents
 
-Sony platform/techpacks происходят из архива `73.1.A.2.74`.
-WLAN/Wonder используют согласованный публичный/adapted source cohort.
-Эти исходники используются в порте `.100`, но не выдаются за отдельно
-опубликованный Sony `.100` release.
+| Directory | Contents |
+| --- | --- |
+| `qcom/opensource` | Qualcomm techpacks: audio, display, camera, video, graphics, EVA, data, IPA, securemsm, SPU, synx, touch, BT, WLAN platform and qcacld-3.0 |
+| `semc` | Sony modules: camera (`sony_camera`, `camera_sync`, `wl28681c_regulator`), charger extension, thermal bypass and ramdump helpers |
+| `nxp/opensource/driver` | NXP NFC (`nxp-nci`) |
+| `google` | `wonder` and its headers |
 
-## Прямая сборка
+The platform's `kleaf-scripts/techpack_modules.bzl` lists the targets that go
+into `canoe_perf_dist`. Every Bazel label and Kbuild path uses the final
+locations `vendor/sony/sm8850{,-modules,-devicetrees}`.
 
-Bazel labels и Kbuild references указывают на окончательные пути
-`vendor/sony/sm8850{,-modules,-devicetrees}`. В девяти trace headers
-исправлены пути повторного включения заголовков. Staging-копирование
-через прежний `prepare-workspace.py` больше не требуется.
+qcacld-3.0 needs `--define=CONFIG_WONDER_SUPPORT=y` to build the wondertap
+interface that `wonder.ko` uses, as in the stock kernel. The device tree sets
+it with `TARGET_KERNEL_BAZEL_FLAGS`. Without it, qcacld still builds
+`CONFIG_DRIVER_PASSTHRU_MODE` and modpost fails on the missing wondertap
+symbols.
 
-Сборку запускает device `kernel-native.mk` через platform target
-`//vendor/sony/sm8850/lineage:lineage_dist`. Нужны соседние platform,
-devicetrees, закреплённый AOSP common и Sony/DDK Kleaf с toolchains.
-Camera собирается с `project_name=canoe`, Wonder включён.
-FELS и MMC error logger исключены; hardware actions display/charging сохранены.
+## Changes
 
-Для подготовленного Android checkout:
+exstrim401's workspace used Qualcomm's modified Kleaf. To build with the AOSP
+`build/kernel` that LineageOS uses:
 
-```sh
-source build/envsetup.sh
-lunch lineage_pdx267 cp2a userdebug
-m -j16 kernel
-```
+- `treewide: Use soc repo unconditionally`: the `select()`s on Qualcomm's
+  `socrepo`/`qtisocrepo` flags resolve to the platform repo.
+- `treewide: Replace copy_to_dist_dir with pkg_install`:
+  `build/bazel_common_rules` is no longer part of the workspace.
+- `qcom: securemsm: Expose SMMU proxy UAPI headers`: used by the platform's
+  `canoe_perf_uapi_headers_dist`, as in LineageOS.
+- `qcom: Expose modules to the soc kernel`: lets the platform package the
+  rmnet-ext and kgsl modules, as in LineageOS.
 
-Jobs не фиксируются в device tree; лимиты вложенной сборки при необходимости
-задаются через `TARGET_KERNEL_BAZEL_FLAGS`.
+To build what Sony builds:
 
-## Проверка
+- `semc: battchg_ext: Report charger errors to FELS`: links against the
+  platform's FELS module and defines `FELS_IF_SUPPORTED`, as Sony's build
+  does. The stock `battchg_ext.ko` depends on `fels.ko`.
+- `qcom: camera: Select project config from target`: the camera techpack
+  picked its Kconfig from Qualcomm's `project_name` flag, which AOSP Kleaf
+  does not have, so it built without the Canoe options. It now uses the
+  target name, as LineageOS does.
 
-Прямая раскладка собрана. Проверены 519 modules (416 vendor + 103 GKI),
-отсутствие missing imports/CRC conflicts и подписи всех GKI modules.
-Imports/exports/KCFI/vermagic совпали с qualified native v8.
-В kernel config изменено только `CONFIG_SYSTEM_TRUSTED_KEYS`: stock
-certificate удалён. Все 103 GKI signatures проверены с сертификатом
-новой сборки; MODULE_SIG_PROTECT, MODVERSIONS и CFI сохранены.
-Готовность partition images, загрузка на телефоне и OTA этим не подтверждены.
-
-Прежний export, его manifests и staging-script сохранены в
-`artifacts/native-kernel-repositories-20261116/previous-modules-export`.
-Их hashes описывают прежнюю раскладку, а не эту папку.
-Новых commits/push нет.
+The trusty example under `google/common-modules/trusty/build` still targets an
+older Kleaf. It is not part of the build.
