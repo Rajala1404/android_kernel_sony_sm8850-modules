@@ -2156,6 +2156,22 @@ static void _sde_encoder_cesta_update_self_refresh(struct drm_encoder *drm_enc)
 	SDE_EVT32(DRMID(drm_enc));
 }
 
+/*
+ * Without qsync or avr the panel refreshes at a fixed rate, so the frame of a
+ * commit is due at most two refresh periods from now. An expected present time
+ * further out comes from the vsync timeline of another refresh rate, as
+ * SurfaceFlinger's does for a few frames after a refresh rate switch. Waiting
+ * for it would hold this commit, and every commit queued behind it, for up to
+ * a frame of that other rate, so such a frame goes out with the next vsync.
+ */
+static bool _sde_encoder_is_ept_stale(ktime_t ept_ts, ktime_t current_ts, u32 fps)
+{
+	if (!fps)
+		return false;
+
+	return ept_ts > current_ts + 2 * (ktime_t)DIV_ROUND_UP(NSEC_PER_SEC, fps);
+}
+
 static void sde_encoder_cesta_update_on_ept(struct drm_encoder *drm_enc,
 			enum sde_perf_commit_state commit_state)
 {
@@ -2166,7 +2182,7 @@ static void sde_encoder_cesta_update_on_ept(struct drm_encoder *drm_enc,
 	ktime_t current_ts, ept_ts, start, end;
 	char atrace_buf[64];
 	bool is_cmd = false, needs_modeset = false;
-	u32 loop_count = 0, i, range_in_us = 0;
+	u32 loop_count = 0, i, range_in_us = 0, qsync_mode;
 
 	if (!cur_master || !cur_master->connector)
 		return;
@@ -2186,6 +2202,14 @@ static void sde_encoder_cesta_update_on_ept(struct drm_encoder *drm_enc,
 	ept = sde_connector_get_property(drm_conn->state, CONNECTOR_PROP_EPT);
 	current_ts = ktime_get_ns();
 	ept_ts = ept - (3 *  NSEC_PER_MSEC);
+
+	qsync_mode = sde_connector_get_property(drm_conn->state, CONNECTOR_PROP_QSYNC_MODE);
+	if (!(qsync_mode || sde_enc->mode_info.avr_step_fps) &&
+			_sde_encoder_is_ept_stale(ept_ts, current_ts, sde_encoder_get_fps(drm_enc))) {
+		SDE_EVT32(DRMID(drm_enc), ktime_to_us(current_ts), ktime_to_us(ept),
+			SDE_EVTLOG_FUNC_CASE1);
+		return;
+	}
 
 	if (ktime_compare(ept_ts, current_ts) > 0) {
 		timeout_ns = ktime_sub(ept_ts, current_ts);
@@ -7240,6 +7264,15 @@ void _sde_encoder_delay_kickoff_processing(struct sde_encoder_virt *sde_enc)
 		SDE_EVT32(DRMID(&sde_enc->base), qsync_mode, avr_step_fps, min_fps, fps,
 			ktime_to_us(current_ts), ktime_to_us(ept), ktime_to_us(ept_ts),
 			ktime_to_us(next_vsync_time_ns), is_cmd_mode, SDE_EVTLOG_FUNC_CASE2);
+		return;
+	}
+
+	if (!(qsync_mode || avr_step_fps) && _sde_encoder_is_ept_stale(ept_ts, current_ts, fps)) {
+		SDE_DEBUG("enc:%d, ept stale for fps:%d; ept:%llu, ept_ts:%llu, current_ts:%llu\n",
+				DRMID(&sde_enc->base), fps, ept, ept_ts, current_ts);
+		SDE_EVT32(DRMID(&sde_enc->base), qsync_mode, avr_step_fps, min_fps, fps,
+			ktime_to_us(current_ts), ktime_to_us(ept), ktime_to_us(ept_ts),
+			is_cmd_mode, SDE_EVTLOG_FUNC_CASE4);
 		return;
 	}
 

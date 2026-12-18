@@ -51,5 +51,15 @@ To build what Sony builds:
   does not have, so it built without the Canoe options. It now uses the
   target name, as LineageOS does.
 
+Fixes:
+
+- `qcom: display: Ignore stale expected present times`: without Qsync or AVR,
+  the display driver held each commit until the frame's expected present
+  time, and so did the CESTA vote before it. Frames that SurfaceFlinger
+  composes around a refresh rate switch can carry times from the old rate's
+  vsync timeline, up to 60 ms away coming from 15 Hz, which stalled scrolling
+  for that long. Times more than two frames away at the current refresh rate
+  are now ignored, and such a frame goes out with the next vsync.
+
 The trusty example under `google/common-modules/trusty/build` still targets an
 older Kleaf. It is not part of the build.
