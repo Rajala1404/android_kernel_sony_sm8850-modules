@@ -60,6 +60,13 @@ Fixes:
   vsync timeline, up to 60 ms away coming from 15 Hz, which stalled scrolling
   for that long. Times more than two frames away at the current refresh rate
   are now ignored, and such a frame goes out with the next vsync.
+- `qcom: audio: Do not wait long for SoundWire broadcasts`: opening or closing a
+  port of a SoundWire bus waits for an interrupt, up to 200 ms. The Bluetooth
+  bus was seen without any interrupts for a whole session, for a reason that is
+  not known. Audio worked, but each change of the codec's settings left the
+  headphones silent for 0.8 s longer. The wait is now 20 ms. After that, the
+  interrupt handler looks at the status itself, and the kernel log shows it
+  (`swrm_wait_for_broadcast: no interrupt`).
 
 The trusty example under `google/common-modules/trusty/build` still targets an
 older Kleaf. It is not part of the build.

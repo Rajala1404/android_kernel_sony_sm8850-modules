@@ -1041,6 +1041,35 @@ retry_read:
 	return 0;
 }
 
+/*
+ * Wait until the bus has executed a broadcast command. It reports that with an
+ * interrupt, normally within a few milliseconds.
+ *
+ * The interrupt is only a pulse. The Bluetooth bus was seen without any for a
+ * whole session, although it executed the commands. Opening or closing a port
+ * takes such a command, and Bluetooth audio is silent meanwhile. So do not wait
+ * long, and have the handler look at the status and clear it, which it does not
+ * do on its error paths.
+ */
+static void swrm_wait_for_broadcast(struct swr_mstr_ctrl *swrm)
+{
+	const unsigned long timeout = msecs_to_jiffies(20);
+
+	if (wait_for_completion_timeout(&swrm->broadcast, timeout) ||
+	    !swrm->dev_up || swrm->irq <= 0)
+		return;
+
+	dev_info_ratelimited(swrm->dev,
+			     "%s: no interrupt, status 0x%x, enabled 0x%x\n",
+			     __func__,
+			     swr_master_read(swrm,
+					     SWRM_INTERRUPT_STATUS(swrm->ee_val)),
+			     swr_master_read(swrm,
+					     SWRM_INTERRUPT_EN(swrm->ee_val)));
+	irq_wake_thread(swrm->irq, swrm);
+	wait_for_completion_timeout(&swrm->broadcast, timeout);
+}
+
 static int swrm_cmd_fifo_wr_cmd(struct swr_mstr_ctrl *swrm, u8 cmd_data,
 				 u8 dev_addr, u8 cmd_id, u16 reg_addr)
 {
@@ -1062,6 +1091,9 @@ static int swrm_cmd_fifo_wr_cmd(struct swr_mstr_ctrl *swrm, u8 cmd_data,
 	 * overflow.
 	 */
 	swrm_wait_for_fifo_avail(swrm, SWRM_WR_CHECK_AVAIL);
+	/* The interrupt of an earlier command may have come too late. */
+	if (cmd_id == 0xF)
+		reinit_completion(&swrm->broadcast);
 	swr_master_write(swrm, SWRM_CMD_FIFO_WR_CMD(swrm->ee_val), val);
 	/*
 	 * wait for FIFO WR command to complete to avoid overflow
@@ -1077,8 +1109,7 @@ static int swrm_cmd_fifo_wr_cmd(struct swr_mstr_ctrl *swrm, u8 cmd_data,
 		if (swrm_is_msm_variant(swrm->version))
 			usleep_range(10000, 10100);
 		else
-			wait_for_completion_timeout(&swrm->broadcast,
-						    (2 * HZ/10));
+			swrm_wait_for_broadcast(swrm);
 	}
 	mutex_unlock(&swrm->iolock);
 	return ret;
